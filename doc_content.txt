@@ -1,0 +1,1777 @@
+A Multi-Cloud Misconfiguration Detection System for Heterogeneous Cloud Environments
+Project Members
+Abdul Baseer     4562-FOC/BSCS/F22
+Attaullah Batoor 4762-FOC/BSCS/F22
+Supervisor
+Mr. Ahsan Tanvir (Lecturer)
+Faculty of Computing
+Department of Computer Science and Information Technology
+International Islamic University, Islamabad
+"In the Name of Allah, the Most Beneficent, the Most Merciful"
+FINAL APPROVAL
+Date: _________________________
+It is certified that we have read the Project Report titled "A Multi-Cloud Misconfiguration Detection System for Heterogeneous Cloud Environments" submitted by 
+Abdul Baseer (4562-FOC/BSCS/F22) 
+and 
+Attaullah Batoor (4762-FOC/BSCS/F22)
+. It is our judgement that this project is of enough standard to justify its acceptance by International Islamic University, Islamabad for Bachelor’s Degree in Computer Science.
+COMMITTEE
+External Examiner:
+Assistant Professor
+Department of Computer Science & Information Technology
+International Islamic University, Islamabad
+Internal Examiner:
+Assistant Professor
+Department of Computer Science & Information Technology
+International Islamic University, Islamabad
+Supervisor:
+Mr. Ahsan Tanvir
+Lecturer
+Department of Computer Science & Information Technology
+International Islamic University, Islamabad
+A dissertation submitted to
+Department of Computer Science and Information Technology, International Islamic University, Islamabad
+As partial fulfilment of the requirements for award of the degree of Bachelors in Computer Science
+DEDICATION
+We dedicate this humble effort to our beloved parents and respectable teachers for their endless support, affection, trust and encouragement, and especially to our supervisor 
+Mr. 
+Ahsan Tanvir
+ 
+who has been a great source of motivation and inspiration, and supported us all the way since the beginning of our project.
+DECLARATION
+We, the undersigned, hereby declare that the work presented in this Final Year Project titled “A Multi
+Cloud Misconfiguration Detection System for Heterogeneous Cloud Environments” is our own original effort carried out under the supervision of Mr. Ahsan Tanvir.
+We further declare that this project, its implementation, and this report have not been submitted, in whole or in part, for the award of any other degree, diploma, or certificate at this or any other institution. All sources of information and assistance used in the preparation of this project have been duly acknowledged in the report.
+We understand that any violation of the rules and regulations of the International Islamic University Islamabad regarding plagiarism and academic honesty may result in disciplinary action according to the university’s policies.
+Abdul Baseer
+Registration No: 4562
+FOC/BSCS/F22
+Attaullah Batoor
+Registration No: 4762
+FOC/BSCS/F22
+ACKNOWLWDGEMENT
+We would like to express our sincere gratitude to Almighty Allah, whose countless blessings, guidance, and mercy enabled us to undertake and complete this Final Year Project. We are deeply thankful to our parents and family members for their continuous support, prayers, and encouragement throughout our academic journey.
+We are especially grateful to our respected supervisor, Mr. Ahsan Tanvir, for his valuable guidance, constructive feedback, and constant motivation at every stage of this project. His technical insight and patience greatly contributed to shaping our work and improving the quality of this report.
+We would also like to thank the faculty and staff of the Department of Computer Science, International Islamic University Islamabad, for providing a conducive learning environment, essential facilities, and helpful coursework that laid the foundation for this project. Finally, we extend our thanks to our friends and classmates for their cooperation, discussions, and moral support, which helped us overcome challenges and complete this work successfully.
+PROJECT IN BRIEF
+Item
+Details
+Project Title
+A Multi
+Cloud Misconfiguration Detection System for Heterogeneous Cloud Environments
+Version
+1.0
+Undertaken By
+Abdul Baseer (4562
+FOC/BSCS/F22) – Attaullah Batoor (4762
+FOC/BSCS/F22)
+Supervised By
+Mr. Ahsan Tanvir, Department of Computer Science, IIUI
+Department / Faculty
+Department of Computer Science, Faculty of Computing and Information Technology, IIUI
+Project Domain
+Cloud Security, Cloud Security Posture Management (CSPM)
+Date Started
+December, 2025
+Date Completed
+June, 2026
+Tools, Technologies & Languages Used
+Python 3.x, FastAPI, React.js, AWS Boto3 SDK, Azure SDK for Python, MongoDB/Firebase, Chart.js/D3.js, Git
+Brief Description
+A lightweight, modular system that connects to AWS and Azure, scans cloud resources for security misconfigurations, normalizes provider
+specific findings into a unified schema, and presents results through an interactive dashboard with reporting and audit logging capabilities.
+ABSTRACT
+Multi
+cloud adoption has become a common strategy for organizations seeking flexibility, resilience, and cost optimization, but it significantly increases operational and security complexity. Each cloud provider, such as Amazon Web Services (AWS) and Microsoft Azure, exposes its own configuration models, access control mechanisms, and default security settings, which makes it difficult to maintain a consistent security posture across environments. In practice, many security incidents stem from misconfigurations like publicly accessible storage, over
+permissive IAM or RBAC policies, exposed virtual machine ports, and unencrypted databases. Enterprise
+grade Cloud Security Posture Management (CSPM) solutions address these challenges but are often financially and operationally out of reach for small to mid
+sized organizations and academic institutions.
+This project presents a lightweight Multi
+Cloud Misconfiguration Detection System designed for heterogeneous cloud environments. The system connects to AWS and Azure using provider SDKs, automatically enumerates cloud resources within a defined scope, and applies a rule
+based detection engine aligned with well
+known security benchmarks and best practices. Detected issues are passed through a normalization layer that converts provider
+specific outputs into a unified schema, enabling consistent risk assessment across different clouds. An interactive web dashboard visualizes findings by severity, service category, and provider, and provides remediation guidance along with exportable reports for documentation and compliance purposes.
+The implemented prototype demonstrates that it is feasible to provide transparent, extensible misconfiguration detection and standardized reporting without relying on proprietary tools. It offers educational value for students and researchers by exposing the internal rule logic and normalization pipeline, and practical value for smaller organizations that require basic multi
+cloud posture management at low cost. The results indicate that such a system can help reduce common configuration weaknesses, improve understanding of cloud security risks, and serve as a foundation for future enhancements such as extended rule sets, additional providers, automated remediation, and integration with broader security workflows.
+Table of Contents
+FINAL APPROVAL
+III
+DEDICATION
+V
+DECLARATION
+VI
+ACKNOWLWDGEMENT
+VII
+PROJECT IN BRIEF
+VIII
+ABSTRACT
+IX
+CHAPTER 1: INTRODUCTION
+1
+1.1
+Background
+2
+1.2
+Problem Statement
+2
+1.3
+Proposed Solution
+3
+1.4
+Product Overview
+3
+1.5
+Aims and Objectives
+3
+1.6
+Project Scope
+4
+1.7
+Stakeholder and User Descriptions
+4
+1.8
+Features
+4
+1.9
+Implementation Tools, Technologies and Languages
+4
+1.10
+Definitions, Acronyms and Abbreviations
+5
+CHAPTER 2: SYSTEM ANALYSIS
+6
+2.1 Use Case Model
+7
+2.1.1 Use Case Diagram
+7
+2.1.2 Use Cases (Brief)
+8
+2.1.3 Use Cases (Detailed / Expanded Format)
+9
+2.1.4 System Sequence Diagrams (SSD)
+12
+2.2 Domain Model
+14
+2.3 Activity Diagram
+15
+2.4 Non-Functional Requirements
+17
+2.5 Software Development Life Cycle Model (SDLC Model)
+17
+CHAPTER 3: SYSTEM DESIGN
+19
+3.1 Class Diagram
+20
+3.2 Entity Relationship Diagram (ERD)
+22
+3.3 Hierarchical Structure
+24
+3.4 Software Architecture
+25
+CHAPTER 4: IMPLEMENTATION
+27
+4.1 Component Diagram
+28
+4.2 Deployment Diagram
+30
+4.3 Implementation Environment
+31
+4.4 Core Algorithms
+31
+4.4.1 Resource Enumeration Algorithm (High Level)
+32
+4.4.2 Rule
+based Misconfiguration Detection Algorithm
+32
+4.4.3 Normalization Algorithm
+32
+4.4.4 Dashboard Aggregation Algorithm (Overview)
+32
+4.5 Summary
+33
+CHAPTER 5: TESTING
+34
+5.1 Functional Testing
+35
+5.1.1 Test Cases
+35
+CHAPTER 6: CONCLUSION
+39
+6.1 Achievement of Objectives
+40
+6.2 Benefits and Good Features
+40
+6.3 Limitations
+40
+6.4 Future Work and Enhancements
+41
+6.5 Closing Remarks
+41
+CHAPTER 7: USER MANUAL
+42
+7.1 Student
+43
+7.2 Supervisor
+43
+7.3 UGPC (Undergraduate Proposal Committee)
+44
+7.4 UGEC (Undergraduate Evaluation Committee)
+44
+7.5 HOD (Head of Department)
+45
+7.6 Admin
+45
+Table of Figures
+Figure 1: Use Case Diagram
+7
+Figure 2: System Sequence Diagram (SSD)
+12
+Figure 3: Textual SSD Messages
+13
+Figure 4:Textual SSD Message
+14
+Figure 5: Domain Model
+15
+Figure 6: Activity Diagram
+16
+Figure 7: Class Diagram
+21
+Figure 8: Entity Relationship Diagram
+23
+Figure 9: Architectural Diagram
+26
+Figure 10: Component Diagram
+28
+Figure 11: Deployment Diagram
+30
+CHAPTER 1: INTRODUCTION
+Managing security across both AWS and Azure simultaneously introduces heavy operational overhead. Engineers often find themselves running disconnected bash scripts or relying on completely different provider dashboards to audit their environments. We built the Multi-Cloud Misconfiguration Detection System (MCDS) to consolidate this process into a single, unified pipeline.
+At its core, MCDS is an API-driven platform. We chose a FastAPI Python backend because it handles concurrent API requests efficiently, which we need when polling multiple cloud environments at the same time. The backend connects directly to AWS and Azure via dedicated connector modules. These connectors pull raw configuration data, which our custom rules engine evaluates to find security gaps, such as overly permissive IAM roles or publicly exposed storage buckets.
+Instead of writing tightly coupled code, we built a specific data flow:
+Data moves from the cloud provider APIs into our normalization layer, converting provider-specific JSON into a standard format.
+We store this normalized data in our MongoDB collections.
+Our React frontend then queries the backend API endpoints to display the results on the user dashboard.
+By structuring the application this way, we maintain a strict separation of concerns. If Azure changes their API schema tomorrow, we only have to update the specific Azure connector and rule logic, leaving the rest of the application untouched. We also recognized the practical problem of API blocking. To solve this, we offloaded heavy background tasks, like formatting and sending PDF security reports, to an independent Node.js microservice. This prevents the main Python application from freezing while waiting for SMTP responses during long operations.
+Background
+The transition to multi-cloud infrastructure forces development teams to manage security policies across completely different ecosystems. In a single project, an organization might use AWS for their core compute resources and Azure for active directory integration. The native tools provided by these platforms—like AWS Security Hub or Microsoft Defender for Cloud—work well in isolation. However, they do not communicate with each other.
+This creates a serious visibility problem for security analysts. Engineers end up writing ad-hoc scripts to pull compliance data, which quickly become unmaintainable. Managing authentication for multiple providers, handling pagination, and dealing with API rate limits in a single bash script is a messy and error-prone process.
+We developed this project to solve that specific integration problem. We needed a system capable of handling long-running audit jobs asynchronously, without dropping concurrent user requests from the frontend interface. The pipeline has to pull raw configuration states from both AWS and Azure, translate their wildly different data structures into a standardized format, and store the results in a unified database.
+We built a Python-based backend API to handle the complex evaluation logic and cloud provider polling.
+We utilize a NoSQL document database to store the highly unstructured JSON responses we receive from the cloud APIs.
+We offload heavy I/O tasks, such as generating PDF reports and dispatching email alerts, to a dedicated microservice.
+This architecture moves us away from brittle, hardcoded security scripts. It provides a scalable platform for detecting misconfigurations across different cloud environments from a single control plane.
+Problem Statement
+Security misconfigurations are the leading cause of data breaches in cloud environments. When development teams provision infrastructure across both AWS and Azure, they rely on completely different identity systems, network configurations, and storage permissions. A developer might correctly secure an S3 bucket in AWS but accidentally expose a Blob storage container in Azure simply because the permission models do not translate directly.
+The core problem is the fragmentation of security auditing. To verify the posture of a multi-cloud environment, an analyst must manually authenticate with multiple cloud provider APIs, extract configuration data in wildly different JSON structures, and attempt to correlate the findings.
+This fragmented process introduces several technical bottlenecks:
+Writing individual parsing logic for every single cloud service takes an enormous amount of time and is difficult to maintain.
+Dealing with API pagination, authentication token expiration, and rate limits across different providers often breaks automated auditing tools.
+Unifying the output into a single, readable report requires heavy data normalization, which most native cloud tools simply do not do.
+Processing large JSON payload responses synchronously locks up standard backend web servers, preventing users from accessing their dashboards during an active scan.
+We need an automated engine that can ingest these disparate data streams, normalize the configurations against a standard security baseline, and detect vulnerabilities—without requiring the analyst to interact directly with the underlying cloud consoles.
+Proposed Solution
+To address the fragmentation in multi-cloud security auditing, we propose the Multi-Cloud Misconfiguration Detection System (MCDS). We designed this system to act as a centralized, API-driven platform that standardizes security checks across both AWS and Azure.
+Instead of relying on isolated scripts, we built a modular architecture. The core application runs on a Python backend, which handles all the complex routing and data ingestion. When a user requests an environment scan through our React-based frontend dashboard, the backend triggers specific connector modules. These connectors authenticate with the respective cloud providers and pull the raw infrastructure configurations.
+We deliberately separate the data extraction process from the security evaluation. Once the backend retrieves the raw JSON from AWS or Azure, it pushes that data through a normalization engine. This engine strips away provider-specific formatting and translates the varying configurations into a unified schema.
+The detection engine then runs this normalized data against our custom rule sets to identify issues like open security group ports or unencrypted storage containers.
+We store these standardized findings in a NoSQL database, allowing the frontend to query, sort, and filter the results easily.
+To prevent the main web server from choking on heavy background tasks during a massive environment scan, we offloaded report generation and email notifications to a separate Node.js microservice.
+This architectural approach ensures the application remains highly responsive for the user while handling the heavy lifting of multi-cloud API polling in the background. It gives security analysts a single control plane to review their infrastructure posture without worrying about the underlying API complexities.
+Product Overview
+The Multi-Cloud Misconfiguration Detection System (MCDS) operates as a centralized web application that gives security teams direct visibility into their infrastructure vulnerabilities. From an end-user perspective, the product consists of an interactive dashboard where analysts can link their AWS and Azure accounts, schedule automated audits, and review flagged security issues as they are discovered.
+Under the hood, the product functions through three distinct layers.
+The presentation layer is built with React, providing a responsive interface for users to manage their scan profiles and filter through high volumes of compliance data. We designed the UI specifically to prevent alert fatigue, grouping similar findings together rather than overwhelming the analyst with hundreds of duplicate alerts for a single misconfigured virtual network.
+The core processing layer is our Python-based API engine. This acts as the brain of the product. It manages user authentication, schedules the background polling jobs, and evaluates the incoming data against our security rule definitions.
+The engine handles the complexities of cross-cloud authentication using encrypted access keys stored safely in our backend.
+A normalization module ensures that an overly permissive IAM role in AWS and a misconfigured Active Directory group in Azure both appear identically formatted on the user's screen.
+We utilize a dedicated microservice purely for dispatching notifications, ensuring that a slow external email provider never causes the main dashboard to freeze or time out.
+Ultimately, MCDS replaces scattered manual checks with an automated, standardized pipeline, helping engineering teams catch configuration errors in their cloud deployments before they lead to an actual breach.
+Aims and Objectives
+The primary aim of this project is to engineer a centralized platform that detects and reports security misconfigurations across both AWS and Azure environments without requiring analysts to write provider-specific audit scripts. We want to reduce the time it takes to identify exposed infrastructure from days of manual checking down to minutes of automated scanning.
+To achieve this overarching aim, we set the following technical objectives:
+Develop a unified ingestion pipeline:
+ Build a backend API capable of authenticating with and pulling raw configuration data from multiple distinct cloud providers concurrently. We specifically have to manage the different pagination limits and API throttling behaviors of AWS and Azure to guarantee stable data extraction during heavy scans.
+Create a strict normalization schema:
+ Design an intermediate data structure that standardizes varying cloud configurations. A storage permission error needs to look exactly the same in our database, regardless of whether it originated from an S3 bucket or an Azure Blob container.
+Implement an asynchronous detection engine:
+ Construct a rule evaluation system that can process massive JSON payloads against our predefined security baselines. This engine must run off the main event loop to prevent blocking normal web server operations.
+Build an actionable user interface:
+ Program a React frontend dashboard that allows users to easily schedule scans, review normalized findings, and export security data. The interface must prioritize fast rendering of high-volume data tables to prevent browser memory issues when displaying thousands of scanned resources.
+By meeting these objectives, we deliver a working, scalable tool that solves a very real operational headache for security teams managing multi-cloud deployments.
+Project Scope
+Defining the boundaries for this project required making hard engineering tradeoffs. Cloud providers offer hundreds of individual services, and writing accurate detection rules for all of them is impossible for a single development cycle. Therefore, we heavily restricted our focus to the most common configuration errors that lead to actual data breaches.
+The system evaluates infrastructure strictly across AWS and Azure environments. We deliberately excluded Google Cloud Platform (GCP) and smaller providers from this version to ensure our backend API connectors remain stable and maintainable.
+Within AWS and Azure, the detection engine specifically targets three core service categories:
+Identity and Access Management:
+ We pull user policies to check for overly permissive roles, exposed access keys, and missing multi-factor authentication requirements on root accounts.
+Storage Systems:
+ The rules engine scans AWS S3 buckets and Azure Blob containers to flag public read/write access and missing encryption at rest.
+Network Configurations:
+ We parse virtual network settings to identify security groups or firewalls leaving risky ports (like SSH or RDP) open to the public internet.
+It is equally important to define what the system does 
+not
+ do. This is a read-only audit platform; it does not actively remediate or change the cloud environments. Giving an automated application write access to modify live infrastructure configurations introduces massive operational risk. If our data normalization logic contained a bug, the engine might accidentally lock development teams out of their own production databases. Consequently, the scope remains firmly limited to detection, alerting, and reporting.
+Stakeholder and User Descriptions
+We designed this system with two primary groups in mind: the internal security team who acts as the primary operators, and the DevOps engineers who have to fix the actual infrastructure issues.
+Security Analysts (Primary Users)
+ Analysts spend their time inside the React dashboard looking for configuration anomalies. They use the platform to authenticate cloud accounts, schedule recurring audit scans, and review the normalized output. For this group, our main engineering priority was UI speed and data clarity. If an analyst has to wait three minutes for a database query to return a list of exposed S3 buckets, they will simply stop using the tool. We built asynchronous database queries on the backend specifically so this user group experiences fast, responsive table filtering, even when reviewing thousands of findings at once.
+DevOps Engineers
+ These users rarely log into the dashboard itself. Instead, they consume the output. When the security team flags an overly permissive Azure policy, they generate a PDF report from our frontend and hand it to DevOps for remediation. We built the Node.js notification microservice heavily with this group in mind. It formats the raw JSON alerts into readable, actionable email summaries. DevOps engineers do not want to see a massive wall of unstructured data; they just want to know exactly which cloud resource is broken and what rule it violated so they can patch their infrastructure scripts.
+Evaluation Committee (Project Stakeholders)
+ As this serves as my final year project, the university evaluation panel represents our core stakeholder group. They need to see a system that proves technical competency across a full modern stack. This means demonstrating a working Python backend, a secure authentication flow, NoSQL database integration, and actual API communication with live external cloud environments.
+Features
+Based on the architecture we built, the system exposes several key features to the end-user. We focused strictly on engineering features that add direct value to a security audit process, cutting out unnecessary dashboard bloat.
+Unified Multi-Cloud Ingestion:
+ The backend engine authenticates with both AWS and Azure APIs simultaneously. It handles the pagination tokens and request throttling internally, pulling raw infrastructure states without requiring any manual intervention from the analyst.
+Automated Data Normalization:
+ We built a custom translation layer that converts wildly different cloud data structures into a single standardized format. An analyst sees a generic "Storage Misconfiguration" alert on their dashboard, regardless of which specific vendor actually hosts the exposed database or bucket.
+Asynchronous Audit Scanning:
+ Pulling data from hundreds of cloud services takes time. Instead of locking up the frontend while a heavy audit runs, the backend dispatches these jobs asynchronously. The user can navigate away from the page, or they can simply schedule the scans to run automatically overnight.
+Decoupled Alerting System:
+ We intentionally separated the notification logic from the main Python application. A dedicated microservice generates PDF reports and sends email alerts. This architectural choice prevents external API timeouts, like a slow SMTP server response, from crashing or hanging the primary web application.
+Role-Based Access Control:
+ Not everyone on a team needs permission to trigger a massive environment scan. We implemented JWT-based authentication to separate read-only users, who simply view the findings, from administrators who manage the actual cloud API credentials stored in our database.
+Implementation Tools, Technologies and Languages
+Category
+Implementation
+Programming language
+Python (primary backend), JavaScript (frontend and microservice).
+Backend framework
+FastAPI for handling concurrent REST API requests during heavy environment scans.
+Cloud SDKs
+AWS Boto3 and Azure SDK for Python to handle authenticated resource enumeration.
+Frontend
+React.js for the interactive dashboard and managing the state of audit results.
+Data storage
+MongoDB, specifically chosen to handle the highly unstructured JSON responses we receive from cloud APIs.
+Standards reference
+CIS Benchmarks and the OWASP Cloud Top 10 to guide our custom security rule selection.
+Definitions, Acronyms and Abbreviations
+Term / Acronym
+Definition
+MCDS
+Multi-Cloud Misconfiguration Detection System; the primary name of this project platform.
+API
+Application Programming Interface; the backend endpoints we built to handle data exchange between the React frontend and our cloud connectors.
+IAM
+Identity and Access Management; the framework of policies we audit to ensure cloud users only have the access they actually need.
+JSON
+JavaScript Object Notation; the raw data format our backend receives when pulling infrastructure configurations from AWS and Azure.
+JWT
+JSON Web Token; the standard we implemented for securely transmitting user authentication data between the frontend and the Python backend.
+SDK
+Software Development Kit; the provider-specific libraries we use to authenticate and interact with the cloud environments programmatically.
+CIS
+Center for Internet Security; the organization whose baseline standards we use to write our custom security detection rules.
+OWASP
+Open Worldwide Application Security Project; the security community guidelines we reference when securing our own application architecture.
+Comparison with Existing Systems (Prisma Cloud)
+Comparison with Prisma Cloud
+Palo Alto's Prisma Cloud is the industry standard for Cloud Security Posture Management. When comparing our project to a massive commercial platform like 
+Prisma, the differences come down to deployment complexity, engineering scope, and operational overhead.
+Deployment Complexity and Agent Overhead
+ Prisma Cloud offers deep visibility, but achieving that visibility requires a highly intrusive deployment model.
+To get full functionality, engineering teams have to install Prisma agents directly onto their Kubernetes clusters, virtual machines, and container registries. This adds compute overhead and introduces potential points of failure within the actual application infrastructure.
+We took a strictly agentless approach. Our system requires zero installation on the target infrastructure. The backend simply queries the public AWS and Azure APIs using read-only credentials. While we cannot inspect the runtime memory of a live container like Prisma can, we completely eliminate the deployment overhead and risk.
+Configuration vs. Runtime Security
+ Prisma Cloud attempts to solve everything: container vulnerability scanning, active runtime defense, and web application firewalls. This massive scope makes the platform notoriously difficult to configure. Security teams often spend months tuning Prisma just to filter out the thousands of false positive alerts it generates. Our engine focuses exclusively on static configuration analysis. We pull the JSON representation of an S3 bucket or a virtual network and evaluate it against our specific rule sets. We do not monitor live network traffic or attempt to block active attacks. By keeping the scope strictly limited to configuration errors, we provide a much faster, plug-and-play experience for analysts who just need to know if they accidentally left a database exposed to the public internet.
+Cost and Accessibility
+ Commercial tools price their licensing based on the sheer amount of compute resources they monitor. For a small development team, scanning a few hundred cloud assets with Prisma quickly becomes prohibitively expensive. We built this system using standard open-source technologies (Python, React, MongoDB) to provide the core value of multi-cloud visibility without the enterprise licensing fees or vendor lock-in.
+CHAPTER 2: SYSTEM ANALYSIS
+Before writing any actual code for the detection engine or the frontend dashboard, we had to systematically analyze the requirements and technical constraints of auditing multiple cloud providers. System analysis in this context meant figuring out how to handle massive, highly asynchronous data streams without crashing our own application infrastructure.
+If we simply wrote a basic script to pull every single configuration detail from AWS and Azure simultaneously, the cloud providers would immediately throttle our API keys. Even if they allowed the requests, attempting to hold all that unstructured JSON in memory at once would instantly crash a standard web server. We needed to break down the problem into manageable ingestion, normalization, and evaluation phases.
+The analysis phase also forced us to define exactly what a "misconfiguration" looks like at the raw data level. For example, AWS represents a public S3 bucket via a deeply nested JSON policy block, while Azure uses entirely different boolean flags attached to a storage container object. We had to carefully analyze these wildly differing data schemas to design a common denominator format that our database could actually store and query efficiently.
+This chapter breaks down the functional requirements we identified, the performance bottlenecks we had to design around, and the specific engineering use cases the final architecture must support.
+2.1 Use Case Model
+To understand how different actors interact with the system, we mapped out the core use cases. We intentionally kept the user roles separated to enforce the engineering principle of least privilege. An analyst reviewing a dashboard should not have the ability to overwrite the master AWS access keys stored in our database.
+We defined two primary human actors and one external system actor:
+Administrator:
+ Responsible for the initial application setup. They input the sensitive AWS and Azure API keys into the system and manage access for the rest of the security team.
+Security Analyst:
+ The day-to-day operator. They trigger the actual audit scans, review the normalized findings on the frontend dashboard, and export the final PDF reports to hand off to the DevOps engineers.
+Cloud Provider APIs:
+ An external actor representing the AWS and Azure endpoints. The backend engine heavily interacts with this actor during an active scan to pull the raw infrastructure state.
+The core execution flow starts when an Analyst triggers an audit scan. The system then automatically handles a chain of background use cases without further user input. It fetches the raw configurations from the external Cloud Providers, pushes the unstructured JSON through the normalization layer, and runs the final security rule evaluations.
+2.1.1 Use Case Diagram
+Figure 
+1
+: Use Case Diagram
+Figure 1: Use Case Diagram for the Multi-Cloud Misconfiguration Detection System
+ 
+This diagram models the strict separation of concerns between our internal human operators (left) and the automated backend processing pipeline (right). It illustrates how a simple user action, such as triggering a scan, sets off a rigid background chain of events. The system independently fetches data from external cloud APIs, normalizes the JSON structures, evaluates the security rules, and dispatches external notifications, keeping heavy data operations entirely isolated from the frontend React dashboard.
+2.1.2 Use Cases (Brief)
+UC-01: Manage Cloud Credentials
+Field
+Description
+Use Case ID
+UC-01
+Name
+Manage Cloud Credentials
+Primary Actor
+Administrator
+Preconditions
+The Administrator is logged into the system with a valid session token.
+Main Flow
+1. Administrator navigates to the configuration page.
+2. Administrator inputs the AWS Access Keys or Azure Service Principal details.
+3. The backend API validates the format of the keys.
+4. The backend encrypts the sensitive strings.
+5. The database stores the encrypted credentials.
+Exception Flow
+If the external cloud provider rejects the keys during a test connection, the backend aborts the save operation and returns an HTTP 400 error to the frontend.
+Postconditions
+Valid, encrypted cloud credentials exist in the MongoDB database, ready for the scanning engine to use.
+Table 2.1
+Description:
+ 
+This use case isolates the handling of highly sensitive cloud access keys. By restricting this action strictly to the Administrator role, we ensure that standard security analysts can run environment audits without ever directly seeing or handling the root API credentials. This drastically reduces the risk of a leaked key.
+UC-02: Manage User Roles
+Field
+Description
+Use Case ID
+UC-02
+Name
+Manage User Roles
+Primary Actor
+Administrator
+Preconditions
+The Administrator is logged in and authenticated.
+Main Flow
+1. Administrator selects an existing user account.
+2. Administrator updates the permission level (e.g., Analyst to Auditor).
+3. The backend updates the role claim in the database.
+Exception Flow
+If the Administrator attempts to remove the role of the last active Administrator account, the system rejects the operation to prevent locking everyone out.
+Postconditions
+The user's specific role is updated, changing the permissions granted in their next JWT session token.
+Table 2.2
+Description:
+ 
+This table outlines our Role-Based Access Control logic. We built this separation specifically to prevent read-only Auditors from accidentally triggering massive, API-heavy scans that could incur unexpected billing charges on the cloud provider side.
+UC-03: Trigger On-Demand Scan
+Table 
+1
+Field
+Description
+Use Case ID
+UC-03
+Name
+Trigger On-Demand Scan
+Primary Actor
+Security Analyst
+Preconditions
+Valid cloud credentials exist in the database.
+Main Flow
+1. Analyst clicks the "Run Scan" button for a specific environment.
+2. The backend receives the API request and verifies permissions.
+3. The backend pushes a "Scan Started" status to the database.
+4. The backend hands the execution off to an asynchronous background task.
+Exception Flow
+If a scan is already actively running for that specific cloud account, the backend rejects the request to prevent overlapping API calls.
+Postconditions
+The system shifts into the automated fetching and evaluation pipeline without requiring further user input.
+Table 
+2
+.3
+Description:
+ 
+This defines the primary entry point for manual auditing. When an analyst hits this endpoint, the backend immediately shifts into asynchronous processing. It hands off the heavy lifting to the background task queue so the React frontend does not freeze or time out while waiting for a response.
+UC-04: Schedule Audit Scans
+Field
+Description
+Use Case ID
+UC-04
+Name
+Schedule Audit Scans
+Primary Actor
+Security Analyst
+Preconditions
+The user is authenticated as an Analyst or Administrator.
+Main Flow
+1. Analyst selects a cloud environment and defines a time interval (e.g., daily at 2 AM).
+2. The backend parses the time input and creates a cron job record in the database.
+Exception Flow
+Invalid time string inputs are caught by the backend validation, returning a formatting error to the UI.
+Postconditions
+A scheduled job rests in the database, waiting for the server clock to trigger the scanning pipeline.
+Table 2.4
+Description:
+ Polling external cloud APIs during peak business hours often hits rate limits. This use case allows analysts to configure cron jobs in the database, instructing the backend to execute the heavy ingestion pipeline automatically during off-hours when API limits are less restrictive.
+UC-05: View Security Findings
+Field
+Description
+Use Case ID
+UC-05
+Name
+View Security Findings
+Primary Actor
+Security Analyst
+Preconditions
+The system has completed at least one scan and populated the database.
+Main Flow
+1. Analyst navigates to the Findings page.
+2. The React frontend sends a GET request for the findings data.
+3. The backend queries MongoDB and returns the paginated data array.
+Exception Flow
+If the database connection drops, the backend returns a 503 Service Unavailable error, which the frontend displays as an alert.
+Postconditions
+The user views the current state of their cloud security posture.
+Description:
+ This table represents the core data retrieval action. We optimized the database queries here to ensure the frontend can quickly load, sort, and paginate thousands of JSON records without crashing the browser's memory limit.
+UC-06: View Remediation Details
+Field
+Description
+Use Case ID
+UC-06
+Name
+View Remediation Details
+Primary Actor
+Security Analyst
+Preconditions
+The user is currently viewing the Findings list.
+Main Flow
+1. Analyst clicks on a specific finding row.
+2. The frontend expands the view to display the exact misconfigured JSON block.
+3. The UI renders the hardcoded remediation steps required to fix the issue.
+Exception Flow
+None. Data is already loaded in the frontend state from UC-05.
+Postconditions
+The analyst understands exactly what infrastructure code needs patching.
+Description:
+ Analysts need actionable data, not just generic alerts. This use case forces the system to map the specific misconfiguration directly to the raw JSON block that caused the failure. This gives the DevOps engineer the exact line they need to fix in their infrastructure scripts.
+UC-07: Visualize Risk Dashboard
+Field
+Description
+Use Case ID
+UC-07
+Name
+Visualize Risk Dashboard
+Primary Actor
+Auditor
+Preconditions
+Findings exist in the database.
+Main Flow
+1. Auditor logs in and lands on the main dashboard.
+2. The backend runs aggregation queries on the MongoDB collections.
+3. The backend returns high-level statistical counts (e.g., totals by severity).
+4. The frontend renders this data into chart components.
+Exception Flow
+If no scans have been run, the frontend renders empty charts indicating a setup is required.
+Postconditions
+The Auditor gains a high-level view of the organizational risk.
+Description:
+ We built this aggregation layer specifically for the Auditor role. Instead of querying massive arrays of raw findings, the Python backend runs aggregation pipelines directly in MongoDB to return fast, high-level statistics, like the total count of exposed storage buckets across both providers.
+UC-08: Export PDF Reports
+Field
+Description
+Use Case ID
+UC-08
+Name
+Export PDF Reports
+Primary Actor
+Auditor
+Preconditions
+The frontend currently displays a filtered list of findings.
+Main Flow
+1. Auditor clicks the Export button.
+2. The frontend compiles the currently visible data state.
+3. The microservice formats the data into a PDF buffer.
+4. The browser downloads the static file.
+Exception Flow
+If the dataset is too large to fit in memory, the system limits the export to the top 1000 critical findings.
+Postconditions
+A static PDF file exists on the user's local machine.
+Description:
+ Security teams need to hand off specific tasks to developers. This use case triggers our system to compile the currently active filters on the frontend and generate a static PDF document that an engineer can easily attach to a Jira ticket.
+UC-09: Fetch Configurations
+Field
+Description
+Use Case ID
+UC-09
+Name
+Fetch Configurations
+Primary Actor
+System Process
+Preconditions
+A background scan job is triggered, and decrypted API keys reside in memory.
+Main Flow
+1. The backend initializes the provider SDK (AWS or Azure).
+2. The system loops through all required endpoints.
+3. The system pulls the JSON responses.
+4. The system detects pagination tokens and automatically requests the next page of data.
+Exception Flow
+If the external API returns an HTTP 429 Throttle error, the system applies an exponential backoff timer and retries the exact request.
+Postconditions
+The complete raw infrastructure state is held in the system memory.
+Description:
+ This use case maps the most fragile part of the system—the external network calls. The backend engine must explicitly handle throttling errors and pagination loops; otherwise, the cloud provider will terminate the connection before we pull the complete configuration data.
+UC-10: Normalize Data
+Field
+Description
+Use Case ID
+UC-10
+Name
+Normalize Data
+Primary Actor
+System Process
+Preconditions
+Raw JSON payloads exist in memory.
+Main Flow
+1. The engine strips provider-specific metadata from the JSON.
+2. The system maps differing security flags to a single schema.
+3. The system saves the standardized data structure to the database.
+Exception Flow
+If the cloud provider has changed their API schema without warning, the parsing step fails, logs a parsing error, and skips that specific resource.
+Postconditions
+Provider-agnostic data is ready for evaluation.
+Description:
+ This table describes our translation layer. Since an AWS S3 bucket and an Azure Blob container output entirely different JSON schemas, this processing step forces both structures into a single standardized format before evaluating the security rules.
+UC-11: Evaluate Rules
+Field
+Description
+Use Case ID
+UC-11
+Name
+Evaluate Rules
+Primary Actor
+System Process
+Preconditions
+Normalized data is saved in the database.
+Main Flow
+1. The engine iterates through the normalized data.
+2. It compares each record against our predefined security baselines.
+3. If a baseline is violated, it updates the record status to "Failed" and assigns a severity score.
+Exception Flow
+None. Logic failure at this stage implies a hardcoded rule error.
+Postconditions
+The database accurately reflects the current security posture.
+Description:
+ This is the core logic loop of the application. The backend engine runs the newly normalized infrastructure data against our custom security baseline arrays to determine mathematically if a specific cloud asset violates a security policy.
+ 
+2.1.4 System Sequence Diagrams (SSD)
+While a use case model defines what actions are possible within an application, it does not explain the chronological order in which they actually occur. We designed the System Sequence Diagram (SSD) to map the exact timeline of a complete security audit lifecycle from start to finish.
+In this diagram, we treat the entire core application—including the React frontend, the Python backend, and the MongoDB database—as a single black box labeled "MCDS (System)". This abstraction allows us to focus entirely on how the human actors and the external third-party APIs interact with our platform over time.
+We separated the execution flow into three distinct engineering phases:
+Phase 1: System Configuration:
+ The Administrator must authenticate and securely inject the raw AWS and Azure API keys into the system before any auditing can begin.
+Phase 2: Audit Execution:
+ The Security Analyst triggers the core scanning pipeline. The system takes over entirely, pulling the raw JSON configurations from the external cloud providers, evaluating the rules internally, and dispatching any critical alerts out to the SMTP server.
+Phase 3: Management Review:
+ Finally, the Auditor accesses the platform to consume the aggregated results and export static PDF reports. This read-only phase remains completely isolated from the heavy execution logic of Phase 2.
+This chronological breakdown proves that the system maintains strict role-based access control while handling complex, asynchronous API calls in the background.
+Figure 
+2
+: System Sequence Diagram (SSD)
+Figure 2: 
+System Sequence Diagram modeling the end-to-end chronological execution of a multi-cloud security audit. The diagram abstracts the internal application logic to highlight the three distinct operational phases and the strict role-based interactions between human users, the core system, and external third-party APIs.
+Phase 1: System Configuration
+The first operational phase of the Multi-Cloud Misconfiguration Detection System involves configuring the authentication bridge between our internal backend and the external cloud providers. Before an analyst can trigger any security audit, the system requires valid API access to the target environments.
+We designed this phase to be handled exclusively by the Administrator role to enforce strict security boundaries. The primary goal here is to ingest the raw AWS Access Keys and Azure Service Principals and secure them immediately, ensuring that operational analysts never interact directly with the root credentials during their day-to-day auditing tasks.
+Figure 3:
+ 
+System Configuration Sequence Diagram
+Figure 3: System Configuration Sequence Diagram
+This diagram maps the data flow during the setup phase. The Administrator inputs the raw AWS or Azure keys into the React frontend, which then posts these sensitive strings to the FastAPI 
+accounts.py
+ router.
+Because storing raw API keys in plain text creates a massive security vulnerability, the router does not write directly to the database. Instead, it intercepts the payload, runs an encryption function using a master salt, and then inserts the encrypted strings into MongoDB. Once the database confirms a successful write operation, the router returns an HTTP 201 Created status, which triggers the UI to render a confirmation message. This strict data flow guarantees that even if the MongoDB instance is compromised, the actual cloud infrastructure remains secure.
+Phase 2: Audit Execution Sequence Diagram
+This phase represents the core engine of the Multi-Cloud Misconfiguration Detection System. Once the API keys are secured by the Administrator, Security Analysts take over to evaluate the actual infrastructure.
+The primary engineering challenge during this phase is handling massive amounts of unstructured data without breaking the user experience. Polling hundreds of cloud services takes significant time, and waiting synchronously for an active HTTP response would cause the frontend browser to freeze or time out. Therefore, we designed this execution phase to operate entirely asynchronously, offloading the heavy ingestion, normalization, and evaluation tasks to background processes.
+Figure 4: Audit Execution Sequence Diagram
+This diagram maps the complex, asynchronous data flow that occurs when an analyst clicks "Run Scan" on the frontend Scans.jsx component. The request hits the scans.py router, which immediately hands the job to the scan_service.py background queue and returns an HTTP 202 Accepted status. This instantly frees up the frontend to display a "Scan in Progress" indicator to the user.
+In the background, the service layer orchestrates the actual audit. It triggers the cloud connectors to fetch the raw JSON payloads from the external cloud APIs. Because this raw data is highly provider-specific,
+ 
+the engine first pushes it through the normalization layer to translate the varying configurations into our standard internal schema. The engine then evaluates this standardized data against our security baselines, writes the finalized results into MongoDB, and triggers the separate Node.js microservice to dispatch any necessary email alerts via the SMTP server.
+Phase 3: Management Review
+The final operational phase of the system is entirely read-only. Once the backend completes a scheduled or on-demand audit, the raw data must be transformed into actionable intelligence for management and DevOps teams. We assigned this specific reporting phase to the Auditor role.
+The engineering focus here shifts away from handling fragile external network connections to optimizing internal database queries and UI rendering speeds. When auditing multi-cloud environments, a single scan can easily generate thousands of individual configuration findings. If the frontend attempted to download and process all that data directly, the user's browser would crash. Therefore, we designed the reporting layer to push the heavy analytical lifting down to the database level, ensuring the dashboard remains lightweight and fast.
+Figure 5: Management Review Sequence Diagram
+This diagram maps the internal data flow during the reporting phase. When the Auditor accesses the dashboard, the React frontend queries the FastAPI router (reports.py). Instead of pulling thousands of raw JSON findings into application memory, the router instructs MongoDB to run a direct aggregation pipeline. This returns only the pre-computed statistical data needed to render the UI charts efficiently.
+When the user triggers a PDF export, the data flow changes. The API router hands the request off to the internal Report Service. This service pulls the specifically filtered findings from the database, compiles a static PDF document inside a memory buffer, and streams the binary file back through the router to the user's browser. This architectural design ensures the frontend remains highly responsive even when the auditor queries massive datasets.
+2.3 Domain Model
+The domain model maps the conceptual data structures we use to store information in MongoDB. Because MongoDB is a NoSQL document database, we do not strictly enforce these relationships with hard SQL foreign keys. However, defining these core entities is entirely necessary to ensure our FastAPI backend validates and parses the data correctly before writing it to the collections.
+You can paste this code directly into draw.io (using Arrange > Insert > Advanced > PlantUML) to generate the diagram.
+Figure 6:
+ 
+Domain/Conceptual Model
+2.3.1 Core Entities Explained
+User:
+ Handles authentication and RBAC (Role-Based Access Control). This entity determines if a session token gets read/write access or read-only access.
+CloudAccount: 
+Stores the encrypted AWS and Azure API keys. It belongs to the Administrator who created it, but the system uses it during every audit.
+Scan: 
+The central operational entity. Every time the engine polls the cloud APIs, it creates a new scan record to track the start time, end time, and background execution status. If an API request fails, this entity updates to "Failed" so the frontend knows to stop polling.
+Finding:
+ The normalized output of the detection engine. We designed this entity to be provider-agnostic, storing the severity level and the specific resource name, regardless of whether it came from AWS or Azure. It also holds the raw JSON snippet for the analyst to review.
+SecurityRule: 
+Represents the baseline logic definitions. A single security rule (like checking for unencrypted storage) can flag hundreds of individual findings.
+Report: 
+Tracks the static PDF files generated by the Node.js microservice so users can download historical data later.
+2.3 Activity Diagram
+While our sequence diagrams map the data flowing between the specific technical components, the Activity Diagram models the logical, step-by-step control flow of a single security audit. This diagram visualizes the decision paths the backend engine takes during an active scan.
+We designed the backend logic to handle failures gracefully. For instance, if the cloud provider API rejects the decrypted credentials, or if the API returns a rate-limit error due to heavy polling, the process immediately routes to an error handling state rather than crashing the execution loop. If the data ingestion succeeds, the control flow moves sequentially through normalization and evaluation, finally hitting a decision node to check if the Node.js microservice needs to dispatch a critical alert.
+Figure 6: Activity Diagram
+Figure 6: Backend Execution Activity Diagram
+This flowchart models the specific internal decision logic our backend engine executes during an active security audit. Unlike a sequence diagram, which maps data moving between different components, this diagram highlights how the system gracefully handles operational exceptions in the code. By evaluating early exit conditions—such as invalid cloud credentials or API rate limit throttling—the engine prevents unnecessary data ingestion and avoids crashing the primary event loop. Once the external data passes these validation checks, the flow moves synchronously through normalization, rule evaluation, and final database storage, terminating only after the microservice dispatches any required critical alerts
+2.4 Non-Functional Requirements
+Functional requirements define what the system must do, but non-functional requirements dictate how well the system must perform under real-world conditions. For a security auditing tool handling sensitive cloud infrastructure, these specific constraints heavily influenced our architectural choices.
+Security and Data Privacy:
+ The system stores raw API credentials capable of reading external cloud environments. We require AES encryption at rest for all stored AWS and Azure access keys in our MongoDB collections. Additionally, the FastAPI backend must enforce strict JWT-based authentication on every single API route to prevent unauthorized users from triggering scans.
+Performance and Asynchrony:
+ Cloud provider APIs are notoriously slow. The system must not lock or freeze the React frontend while waiting for AWS or Azure to return massive JSON payloads. The backend is required to handle audit execution asynchronously, returning an HTTP status code to the user within 500 milliseconds while the actual data ingestion takes place in the background.
+Fault Tolerance:
+ The external network is inherently unreliable. The backend engine must detect and handle HTTP 429 (Too Many Requests) errors from the cloud providers by implementing exponential backoff timers. It must retry the request safely rather than immediately crashing the audit loop and dropping the scan data.
+Scalability and Memory Management:
+ 
+The normalization layer must support parsing thousands of deeply nested JSON objects during a single enterprise scan without triggering memory overflow errors in the Python environment. We address this by strictly paginating the external cloud API requests and writing the normalized findings to the database in smaller batches.
+2.5 Software Development Life Cycle Model (SDLC Model)
+For this project, we adopted an Agile Iterative development model. Attempting a strict Waterfall approach—where we design the entire database schema and architecture before writing any code—would have failed. Cloud provider APIs change frequently, and we needed the flexibility to adapt our normalization logic as we discovered new quirks in how AWS and Azure format their JSON responses.
+We broke the development down into specific, testable sprints, ensuring one layer of the architecture worked before building on top of it:
+Sprint 1: Core Infrastructure and Security:
+ We first built the FastAPI backend and connected it to the MongoDB instance. We implemented and tested the JWT authentication routing before writing any code that touched external cloud APIs.
+Sprint 2: Single Provider Integration (AWS):
+ We wrote the AWS connector and built the initial detection engine. We hardcoded a few basic rules (like checking for public S3 buckets) to verify the data flow from the external Amazon API down to our database.
+Sprint 3: Normalization and Multi-Cloud (Azure):
+ Once AWS data flowed correctly, we introduced the Azure connector. We spent this sprint writing the translation layer, forcing both AWS and Azure data into a single, unified schema so the evaluation engine didn't care where the data actually came from.
+Sprint 4: Frontend Visualization:
+ With the backend successfully writing normalized findings to the database, we built the React dashboard to query and filter that data for the end user.
+Sprint 5: Microservices and Reporting:
+ Finally, we extracted the heavy PDF generation and SMTP email alerts into a separate Node.js microservice to optimize the main Python application's performance.
+This iterative approach allowed us to isolate bugs early. If the AWS connector failed during Sprint 2, we knew immediately it was an API authentication issue rather than a problem with the frontend React components.
+CHAPTER 3: SYSTEM DESIGN
+Moving from the theoretical analysis to the actual system design required defining exactly how our code components would interact in a production environment. In this phase, we established the physical architecture of the Multi-Cloud Misconfiguration Detection System. We chose a service-oriented approach rather than a massive monolith because we needed strict operational boundaries between data ingestion, user interaction, and background reporting.
+The system design focuses heavily on the separation of concerns. The React frontend (
+frontend/src/App.js
+) handles all client-side state, caching, and visualization. The FastAPI backend (
+backend/app/main.py
+) acts as the secure central API, handling authentication and the heavy data normalization logic. We intentionally decoupled the reporting engine into a completely separate Node.js microservice (
+email-service/server.js
+) so that slow external SMTP connections would never block the main Python event loop during an active cloud audit.
+This chapter breaks down the specific architectural decisions we made, the exact NoSQL database schema we implemented in MongoDB to handle highly unstructured cloud API responses, and the high-level diagrams that map our containerized deployment strategy.
+3.1 Class Diagram
+The design class diagram models the main software classes/modules and their relationships, representing how the system will be implemented in an object
+oriented way. Since the system scans AWS and Azure using SDK/API connectors, the design separates provider
+specific logic (connectors and scanners) from shared logic (rule evaluation, normalization, persistence, reporting).
+Figure 
+8
+Figure 
+8
+Figure 3.1: Backend Class Diagram.
+ 
+This diagram maps the object-oriented structure of the Python backend. It illustrates how the authentication layer guards the core execution logic, and how the 
+ScanService
+ utilizes polymorphism to interact with external cloud APIs via an abstract base connector, completely isolating the SDK logic
+Class Definitions:
+User:
+ The data model representing an authenticated human actor. It handles internal state logic, such as verifying raw password inputs against the hashed values stored in the database.
+AuthService:
+ The security middleware. It intercepts incoming API requests, validates credentials against the 
+User
+ object, and officially authorizes the downstream services to execute their tasks.
+ScanService:
+ The primary controller for the audit pipeline. It coordinates the asynchronous background scans, orchestrates the data handoffs between the connectors and the engine, and triggers the microservice email alerts.
+BaseConnector:
+ An abstract interface. We designed this to enforce a strict programming contract (requiring methods like 
+fetch_iam_policies
+) that all specific cloud provider connectors must implement to function in our system.
+AWSConnector / AzureConnector:
+ The concrete implementation classes. They contain the highly specific network logic required to authenticate and poll data using external libraries like the 
+boto3
+ session and 
+DefaultAzureCredential
+.
+DetectionEngine:
+ The core logic processor. It iterates over arrays of normalized JSON data and evaluates those specific key-value pairs against our hardcoded security rulesets.
+Normalizer:
+ A dedicated data translation class. It strips away provider-specific formatting so the 
+DetectionEngine
+ only has to evaluate a single, predictable data schema.
+Finding & ScanResult:
+ Passive data schemas. These classes define the exact structure of the data payloads that the active services generate before writing the final records into MongoDB.
+3.2 Entity Relationship Diagram (ERD)
+The ERD represents the database design for storing scan configurations, scan sessions, normalized findings, and audit logs. Based on the project scope, the database must persist findings and maintain an audit trail of scans and actions to support reporting and compliance review.
+Figure 
+9
+: Entity Relationship Diagra
+m
+This diagram maps the exact structural schema of our MongoDB collections. It illustrates the one-to-many document relationships using primary and foreign 
+ObjectId
+ references. By linking the collections directly—rather than embedding massive, deeply nested arrays inside a single document—we prevent hitting the MongoDB BSON document size limit and significantly optimize the backend aggregation queries required to render the frontend dashboard charts.
+Entities/Tables (Suggested)
+USERS:
+ 
+This collection manages the core authentication state. We store the 
+hashed_password
+ (generated via bcrypt) rather than plain text to prevent immediate compromise if the database leaks. The 
+role
+ string dictates which FastAPI endpoints the user can hit, serving as the strict basis for our Role-Based Access Control (RBAC) middleware.
+CLOUD_CREDENTIALS:
+ 
+This isolates our most highly sensitive data. We link each credential to a specific admin via the 
+user_id
+ foreign key. The 
+encrypted_key_data
+ field holds the AES-encrypted AWS or Azure access strings, ensuring that even a direct NoSQL database dump will not expose the raw cloud infrastructure keys.
+SCANS:
+ 
+This acts as the central execution ledger. When an analyst triggers an audit, the backend immediately creates a record here to track the 
+start_time
+ and 
+status
+. It holds foreign keys linking back to both the user who triggered the event and the specific cloud credential used.
+FINDINGS:
+ 
+This is the highest volume collection in the entire system. It stores the normalized output of the detection engine. Because cloud environments change constantly, we specifically store a 
+raw_json_snapshot
+ object. This gives the reviewing DevOps engineer the exact JSON configuration block that failed the security check at that exact moment in time, ignoring any subsequent infrastructure changes.
+REPORTS:
+ 
+A lightweight tracking collection used by our Node.js microservice. It stores the file path on the server where the static PDF was generated, alongside foreign keys linking the file to the specific scan data and the auditor who requested the download.
+3.3 Hierarchical Structure
+We structured the codebase into three heavily isolated root directories: the frontend, the core backend, and the notification microservice. We intentionally avoided a monolithic project structure to guarantee that our Docker containers could build and scale independently without cross-contaminating software dependencies.
+backend/
+: This directory holds the core FastAPI Python application. Inside, we enforced a strict separation of concerns. The 
+app/routers/
+ directory strictly handles incoming HTTP request validation, immediately passing the payloads down to the 
+app/services/
+ directory to execute the actual business logic. We completely isolated the fragile external network code inside the 
+app/connectors/
+ directory, ensuring our core 
+app/detection/
+ engine never directly imports or relies on a cloud provider SDK.
+email-service/
+: This directory contains the standalone Node.js microservice. By keeping 
+server.js
+ and its Node dependencies entirely separate from the Python backend, we ensure the slow SMTP email processing never blocks the main FastAPI event loop.
+frontend/
+: The React application directory. We divided the source code into reusable, stateless UI blocks in 
+src/components/
+ (like the navigation bars and data tables) and stateful page layouts in 
+src/pages/
+ (like 
+Dashboard.jsx
+ and 
+Findings.jsx
+).
+infrastructure/
+: This directory holds our container deployment configurations. By placing the 
+docker-compose.yml
+ file here alongside the 
+init-mongo.js
+ database script, we allow an engineer to spin up the entire multi-container environment with a single terminal command from the project root.
+3.4 Software Architecture
+The Multi-Cloud Misconfiguration Detection System relies on a containerized, service-oriented architecture. We intentionally built the platform using isolated microservices rather than a monolithic codebase. This design forces a strict separation of concerns, ensuring that a network timeout in our cloud connectors does not crash the frontend user interface.
+We divided the architecture into four primary internal components:
+Presentation Layer (React Frontend):
+ We built the client interface as a Single Page Application (SPA) using React. This layer handles all state management and data visualization directly inside the user's browser. By fetching JSON payloads asynchronously from the backend, the dashboard remains highly responsive, avoiding full page reloads even when an auditor filters through massive arrays of security findings.
+Application Logic Layer (FastAPI Backend):
+ The core intelligence of the system resides in the Python FastAPI container. We chose FastAPI specifically for its native support for asynchronous programming (
+async/await
+), which is an absolute requirement when managing hundreds of concurrent, high-latency HTTP requests to external cloud APIs. This layer validates user authentication, orchestrates the data ingestion pipeline, and executes the security evaluation engine.
+Data Persistence Layer (MongoDB):
+ We selected a NoSQL database because cloud provider APIs return highly unstructured, deeply nested JSON objects. Attempting to map AWS and Azure configurations into strict SQL tables would have required constant database migrations every time a provider updated their API schema. MongoDB allows us to store the raw JSON snapshots directly into the 
+Findings
+ collection while still executing fast aggregation pipelines for our dashboard reporting endpoints.
+Notification Microservice (Node.js):
+ We completely isolated the reporting logic into a standalone Node.js container. Operations like generating static PDF buffers in memory and opening external SMTP connections are notoriously slow, blocking I/O tasks. By offloading these jobs to a separate service via internal HTTP 
+POST
+ requests, we ensure the primary Python event loop remains completely free to handle the ongoing cloud infrastructure polling.
+This entire environment is orchestrated using Docker Compose. The 
+docker-compose.yml
+ file defines a private internal network. This means the MongoDB instance and the Node.js microservice do not expose any ports to the host machine, strictly limiting the attack surface to only the frontend UI and the backend API gateway.​
+Figure 
+3
+: Architectural Diagram
+This diagram maps the physical container deployment strategy of the platform. By bounding the React frontend, FastAPI backend, Node.js microservice, and MongoDB database inside a single internal Docker network, we ensure they communicate over closed, unexposed internal ports. The Python backend acts as the single processing gateway—it establishes secure outbound HTTPS connections to external AWS and Azure APIs, while simultaneously pushing alert payloads internally to the Node.js container. This strict architectural boundary completely isolates the external network complexity from the frontend user interface.
+CHAPTER 4: IMPLEMENTATION
+The implementation phase translated our architectural blueprints into working code. We faced several immediate engineering hurdles during this stage, specifically managing asynchronous data ingestion from rate-limited cloud APIs and enforcing a single unified schema across vastly different JSON structures returned by AWS and Azure.
+This chapter details the exact technologies we selected and how we configured them in our local development environment. We break down the implementation into three core areas: the React frontend interface, the Python API gateway and detection engine, and the Node.js notification microservice. We also detail the specific logic we wrote to authenticate users, fetch the raw cloud configurations, and execute the security evaluation loops.
+Because we built this system to run inside isolated Docker containers, this chapter focuses heavily on the actual code written in our primary service files, specifically mapping how requests flow from our React components into 
+backend/app/main.py
+ and down into our custom integration layers like 
+backend/app/connectors/aws_connector.py
+.
+4.1 Component Diagram
+To execute our software architecture effectively, we broke the system down into strictly bounded, interchangeable software components. The component diagram illustrates how we logically grouped related functions together into specific modules. By isolating the user interface elements from the core business logic and external integrations, we ensured that a developer could update the React frontend components without accidentally breaking the Python detection engine or the database schemas.
+Figure 
+4
+: Component Diagram
+This model illustrates the modular software architecture of the codebase. By isolating the interface elements within the React Frontend, we route all user actions as standard JSON payloads to the FastAPI Backend. The backend acts as the primary API gateway, explicitly delegating external network execution to the nested Connector Module and security logic to the Core Engine Module. A standalone Node.js Microservice Component handles the asynchronous PDF generation and SMTP email dispatching, guaranteeing that slow external I/O tasks never block the main Python event loop.
+Component Descriptions
+React Frontend Component:
+ 
+This component manages the entire client-side experience. We broke it down into modular user interfaces. The Authentication UI handles secure JWT token storage, while the Dashboard UI dynamically renders analytical charts based on backend JSON payloads. The Scan Control UI provides the specific buttons and forms required to trigger background audits. By keeping this layer stateless regarding the actual database, we ensure the browser never freezes during heavy data processing.
+FastAPI Backend Component:
+ 
+This operates as the central nervous system of the application.
+Router Modules:
+ The Auth Router and Scan Router act as the immediate API gateways. They strictly validate incoming HTTP requests using Pydantic data schemas before passing the instructions deeper into the system.
+Connector Module:
+ 
+We isolated the AWS and Azure SDK integration inside this boundary. This module holds the specific networking logic required to authenticate with external cloud APIs, manage endpoint pagination, and handle rate-limit errors.
+Core Engine Module:
+ 
+This contains our custom evaluation algorithms. The Data Normalizer strips provider-specific formatting from the raw cloud JSON, standardizing the payload. The Detection Engine then processes this clean data against our hardcoded security baselines to generate the final audit findings.
+Node.js Microservice Component:
+ 
+A completely isolated backend service. We moved the PDF Document Generator and SMTP Alert Dispatcher here because generating files in memory and waiting for external email servers are slow, blocking I/O tasks. This component listens for asynchronous webhooks from the FastAPI backend and executes these reporting tasks independently.
+MongoDB Collections:
+ 
+The persistent storage component. It holds our NoSQL document collections, optimized specifically to ingest the highly unstructured and deeply nested configuration data generated by the cloud providers.
+4.2 
+Development Environment and Tools
+S
+etting up a consistent development environment was the first technical requirement before writing any application code. Because the system relies on multiple independent services—a Python backend, a Node.js microservice, a React frontend, and a MongoDB database—managing dependencies directly on a local host machine would have caused immediate version conflicts.
+We utilized specific industry-standard tools to isolate these environments and streamline the coding process.
+Docker and Docker Compose
+:
+ 
+Instead of installing Python, Node, and MongoDB locally, we used Docker Desktop. We wrote a single
+ 
+docker-compose.yml
+ 
+file in the
+ 
+/infrastructure
+ 
+directory to orchestrate the entire stack. Running a single command spins up all four containers simultaneously, ensuring our local development environment exactly matches the eventual production deployment.
+Visual Studio Code (VS Code):
+ 
+We selected VS Code as our primary Integrated Development Environment (IDE). Its native support for Python virtual environments allowed us to easily isolate and manage the
+ 
+boto3
+ 
+and
+ 
+FastAPI
+ 
+dependencies listed in our 
+backend/requirements.txt
+ 
+file.
+Postman for API Validation:
+ 
+Writing the React frontend before the backend was stable would have caused massive development delays. We used Postman to construc
+t 
+raw HTTP requests and test the
+ 
+FastAPI
+ 
+endpoints directly. This allowed us to verify the JSON data formats returned by our
+ 
+aws_connector.py
+ 
+module long before we built the React UI components to display that data.
+Git and Version Control: 
+We managed the codebase using Git. Pushing code to GitHub allowed us to safely track changes across the different microservices. If an experimental update to the evaluation logic in
+ 
+engine.py
+ 
+broke the scanning pipeline, we could revert to a working commit immediately without losing concurrent progress on the frontend components.
+Core Runtimes (Python 3.11 and Node.js v18):
+ 
+We hardcoded Python 3.11 for the backend to ensure we could use the latest
+ 
+asyncio
+ 
+f
+eatures required by FastAPI. The notification microservice strictly uses Node.js version 18, defined in
+ 
+email-service/package.json
+, guaranteeing compatibility with the specific PDF generation libraries we selected.
+4.3 
+Implementation of System Modules
+Translating our system design into functioning code required dividing the backend into strict, specialized modules. We avoided writing massive, monolithic scripts; instead, we forced specific Python files to handle exactly one job in the data pipeline.
+Authentication and Security Module:
+ 
+We implemented the primary security barrier inside
+ 
+backend/app/routers/auth.py
+.
+ When a user attempts to log in, the API extracts the raw password string and immediately runs it through a bcrypt hashing algorithm using the
+ 
+passlib
+ 
+library. We never compare plain text. If the hashes match the stored MongoDB record, the module generates a JSON Web Token (JWT) with a strict 30-minute expiration timer. We configured FastAPI's dependency injection to require this specific token on all protected routes. This forces the server to reject unauthenticated scan requests with an HTTP 401 Unauthorized error before any heavy database queries can execute.
+Cloud Connector Module:
+ Fetching data from Amazon and Microsoft requires entirely different codebases. We built 
+backend/app/connectors/aws_connector.py
+ 
+to act as a custom wrapper around the official 
+boto3
+ SDK. A major engineering challenge here was handling AWS rate limits. If we polled the S3 or IAM APIs too quickly, Amazon immediately returned HTTP 429 (Too Many Requests) errors, crashing the script. We implemented a 
+try/except
+ block with an exponential backoff timer, forcing the local thread to sleep briefly before safely retrying the failed request. We replicated this exact network resilience pattern in 
+azure_connector.py
+ using the Azure Identity SDK.
+Normalization and Detection Engine Module:
+ 
+AWS returns JSON objects structured completely differently than Azure. If we passed that raw data directly to our detection engine, we would have had to write duplicate security rules for every single provider. To solve this, we wrote
+ 
+backend/app/detection/normalizer.py
+. 
+This script intercepts the raw cloud responses and strips away the provider-specific formatting, forcing all AWS S3 buckets and Azure Blob containers into a single, predictable Python dictionary. Finally,
+ the 
+backend/app/detection/engine.py
+ s
+cript iterates through this standardized array, evaluating the exact configurations against our hardcoded security baselines (such as checking if an
+ 
+is_public
+ 
+boolean evaluates to
+ 
+True)
+ 
+and writing the final flagged findings directly to the database.
+4.4 Background Processing and Data Flow
+If we forced the frontend interface to wait synchronously while the backend downloaded and evaluated thousands of raw configuration files from AWS, the user's browser would inevitably throw a network timeout error. To prevent the React UI from freezing or crashing during an audit, we engineered a strictly asynchronous data flow for all heavy execution tasks.
+FastAPI Background Tasks:
+ When an analyst clicks "Start Scan" on the frontend, the React client sends a standard HTTP POST request to the API gateway. Instead of running the audit logic immediately, the
+ 
+FastAPI
+ 
+router
+ 
+(backend/app/routers/scans.py) 
+utilizes the built-in
+ 
+BackgroundTasks 
+framework. It assigns the heavy cloud polling function to a secondary background thread and immediately returns an HTTP 202 Accepted status code to the client. This allows the React interface to instantly render a loading spinner and keep the user informed without hanging the browser tab.
+The Ingestion Pipeline:
+ While the frontend is actively updating its visual state, the background thread executes the core data flow. It pulls the encrypted API keys from MongoDB, decrypts them locally in memory, and passes them to the connector modules. As the JSON payloads stream in from the external cloud providers, the pipeline pushes the data directly through the
+ 
+Normalizer
+ and into the 
+DetectionEngine
+. 
+We purposefully structured this pipeline to write findings to the database in smaller batches, rather than holding everything in Python's local RAM. This architectural decision prevents out-of-memory crashes during massive enterprise cloud audits.
+Microservice Handoff:
+ Once the detection engine finishes evaluating the final configuration file, the data flow shifts entirely to our reporting architecture. Generating a formatted PDF report and opening a network connection to an external SMTP mail server are notoriously slow, blocking I/O operations. Instead of stalling the Python thread to wait for an email to send, the backend script fires a lightweight internal webhook to the microservice container. The Node.js service
+ (email-service/server.js)
+ 
+catches this trigger, pulls the necessary data from MongoDB independently, renders the PDF buffer, and dispatches the email alert. This hands-off approach frees the FastAPI backend to immediately begin processing the next user's
+ 
+API request.
+4.5 Visualization and User Interface
+Building a highly performant user interface was a major engineering priority. Security analysts quickly abandon auditing tools that are visually cluttered or incredibly slow to render. We constructed the client application entirely in React, breaking the frontend down into reusable, stateless components to securely manage the massive datasets returned by our backend.
+State Management and Data Fetching:
+ 
+We heavily utilized React's
+ 
+useEffect
+ 
+and
+ 
+useState
+ 
+hooks inside page components like
+ 
+frontend/src/pages/Dashboard.jsx
+. 
+Instead of forcing the user's browser to download 10,000 raw findings and mathematically calculate the severity ratios locally, we built specific aggregation endpoints directly into FastAPI. The React frontend simply fetches the pre-calculated JSON metrics, drastically reducing the memory footprint and CPU load on the user's local machine.
+The Findings Interface:
+ The technical core of the application is the detailed audit view located in
+ 
+frontend/src/pages/Findings.jsx.
+ 
+Multi-cloud security audits generate an overwhelming amount of raw data. We implemented a dynamic state-filtering system within the React data table, allowing an auditor to instantly isolate "Critical" severity alerts or sort specifically for "Public S3 Buckets." We also built a raw JSON inspector tool into this component, giving a DevOps engineer the ability to click a specific finding and view the exact infrastructure snapshot that triggered the alert.
+Modern Aesthetics and Styling:
+ We intentionally avoided generic, default HTML layouts. To ensure the platform felt like a premium enterprise tool, we built a cohesive design system using raw CSS
+ 
+(frontend/src/App.css and AuthPages.css)
+. 
+We integrated
+ 
+lucide-react
+ 
+for clean sidebar iconography and engineered a custom
+ 
+glassmorphism aesthetic with deep gradients for the authentication forms. Additionally, we implemented a persistent Dark Mode toggle, relying strictly on CSS variables to swap the entire color palette instantly without requiring a full page reload.
+4.6 Security Considerations
+Building a tool designed to audit cloud security introduces a massive internal risk: if an attacker compromises our system, they instantly gain programmatic access to the client's entire AWS and Azure infrastructure. We engineered the backend with a zero-trust mentality to actively protect both the stored cloud credentials and the API execution paths.
+Encryption at Rest for Cloud Credentials:
+ Storing raw, plaintext
+ 
+AWS_ACCESS_KEY_ID
+ 
+strings in a NoSQL database is an unacceptable security failure. Before writing any credential payload to MongoDB, the backend encrypts the string using AES encryption. We extract a master cryptographic salt directly from the local 
+.env
+ file at runtime, ensuring that even if a bad actor manages to download our entire
+ 
+CloudCredentials
+ 
+collection, the keys remain mathematically useless without access to the server's hidden environment variables.
+JWT and Role-Based Access Control (RBAC):
+ We explicitly locked down every single FastAPI router endpoint. When a user successfully authenticates, the backend issues an encrypted JSON Web Token containing their specific database role string. An Administrator can trigger an asynchronous cloud scan, but if a read-only Auditor attempts to send an HTTP POST request to that exact same route, the FastAPI middleware intercepts the token, reads the assigned role, and drops the network connection immediately with an HTTP 403 Forbidden error.
+CORS and Container Isolation:
+ To prevent external browser scripts or malicious domains from hijacking our backend API, we strictly configured the Cross-Origin Resource Sharing (CORS) middleware in
+ 
+backend/app/main.py.
+ 
+The API explicitly rejects any incoming web requests that do not originate directly from our verified React frontend port. Finally, because we packaged the entire application inside a private Docker Compose network, we never expose the MongoDB port (27017) to the public internet, severely restricting the physical attack surface.
+4.7 Backend Implementation
+We built the core API using Python's FastAPI framework because its native asynchronous architecture allows us to handle heavy, slow cloud polling without locking up the server threads. The entire backend resides in the 
+backend/app
+ directory and operates as the central data orchestrator between the user, the database, and the external cloud environments.
+API Gateway and Routing:
+ The main execution entry point for all incoming HTTP requests is
+ 
+backend/app/main.py.
+ 
+Instead of writing a massive, unreadable monolithic script, we used FastAPI's 
+APIRouter
+ 
+to strictly compartmentalize our code into specific operational domains, such as
+ 
+routers/scans.py 
+and
+ 
+routers/auth.py.
+ 
+We configured the CORS (Cross-Origin Resource Sharing) middleware directly in the main file, explicitly whitelisting our React frontend port (3000) to reject malicious cross-site requests instantly.
+Strict Data Validation with Pydantic:
+ We absolutely could not trust the raw JSON payloads coming from the frontend UI or the external cloud providers. Before any service code executes a database insert, we force the data through Pydantic validation schemas (defined within our backend directory). If a user attempts to trigger a scan without providing a valid UUID format for the
+ 
+account_id,
+ 
+Pydantic intercepts the request automatically and throws an HTTP 422 Unprocessable Entity error. This strictly prevents corrupted or incomplete records from ever reaching MongoDB.
+Asynchronous Database Operations:
+ We utilized the Motor library to handle our MongoDB connections. Standard PyMongo database drivers block the Python thread while waiting for the database to write a file. Because our detection engine easily generates thousands of finding documents during a single audit, blocking the thread would crash the server under heavy load. By specifically
+ 
+awaiting
+ 
+asynchronous
+ 
+MongoDB inserts, the FastAPI server remains completely free to handle incoming UI dashboard queries while the database safely writes the massive JSON payloads to the disk in the background.
+4.8 Frontend Implementation
+We built the client application using React, initialized via the Vite frontend build tool. Vite significantly outperformed standard Webpack configurations, drastically cutting down our local Hot Module Replacement (HMR) reloading times while building out the UI. All frontend source code resides securely inside the 
+/frontend/src
+ directory.
+Component-Based Architecture:
+ We enforced a strict structural separation between reusable interface elements and full-page data layouts. We built stateless, visual elements like the
+ 
+Navbar.jsx
+ 
+and the analytical charting widgets inside the
+ 
+src/components/
+ 
+directory. We then imported these smaller pieces into heavy, stateful container layouts located in
+ 
+src/pages/
+, 
+such as 
+Dashboard.jsx.
+ 
+This modular approach meant we could reuse the exact same data table logic on both the Findings page and the Cloud Accounts page without duplicating code.
+API Interceptors and Authentication State:
+ The frontend must securely communicate with the FastAPI backend. We implemented standard asynchronous HTTP fetch requests wrapped in custom React hooks to manage the network states (loading, error, success). To handle security, we wrote an authentication context that intercepts every outbound API call and automatically injects the stored JSON Web Token (JWT) into the HTTP Authorization header. If the backend returns a 401 Unauthorized status (indicating the token expired), the frontend state immediately clears the browser's local storage and forces the user back to the login route.
+Vanilla CSS and Dynamic Theming:
+ We intentionally avoided heavy utility frameworks like Tailwind CSS to maintain absolute control over the application's aesthetic footprint. We wrote standard CSS files (such as 
+App.css
+ 
+and
+ 
+ProfilePage.css)
+ 
+and relied heavily on CSS variables mapped to the document root. This specific implementation allowed us to build a highly responsive Dark Mode toggle that flips the entire application's color scheme purely through CSS class switching, completely bypassing the need for React to re-render the heavy data-table components.
+4.9 Integration of Frontend and Backend
+Connecting the isolated React application to the Python FastAPI server was the final hurdle in completing the core user loop. Because both systems run inside entirely separate Docker containers, they cannot share local memory or direct function calls. We established a strict, network-based integration pipeline relying entirely on HTTP REST protocols.
+Docker Network Routing:
+ Inside our
+ 
+d
+ocker-compose.yml,
+ 
+we mapped the FastAPI container to expose port 8000, while the React development server exposes port 3000. The frontend always initiates the communication. We configured the React application's environment variables
+ 
+(.env)
+ 
+to target
+ 
+http://localhost:8000
+ 
+as the base API URL. This abstraction guarantees that if we eventually deploy the system to an external cloud server, we only need to update a single string in the environment file rather than hunting down hardcoded IP addresses across dozens of React interface components.
+CORS Middleware Security:
+ Web browsers natively block frontend scripts running on one port from requesting data from a server running on a different port. When our React application (on port 3000) first attempted to download the security findings from the FastAPI gateway (on port 8000), the browser threw a Cross-Origin Resource Sharing (CORS) violation, completely blocking the data transfer. To solve this, we explicitly configured the
+ 
+CORSMiddleware
+ 
+directly inside
+ 
+backend/app/main.py
+. 
+We wrote a strict whitelist array containing only
+ 
+http://localhost:3000
+, 
+which forces the backend to actively reject any integration attempts from unauthorized domains or third-party scripts.
+Asynchronous JSON Payloads:
+ We standardized the cross-container integration language using JSON. When the React dashboard requests the current audit statistics, the FastAPI routing layer queries MongoDB, formats the Python dictionaries into raw JSON strings, and transmits them over the Docker bridge network. The React hook asynchronously 
+awaits
+ this transmission, parses the JSON back into native JavaScript objects, and maps the resulting arrays directly into the analytical charting components.
+CHAPTER 5: 
+SYSTEM 
+TESTING
+Proving that software compiles is fundamentally different from proving that it is secure and reliable under active pressure. Because the Multi-Cloud Misconfiguration Detection System handles highly sensitive infrastructure configurations, our testing phase heavily prioritized backend data accuracy and network resilience. If a CSS styling element misaligns on the dashboard, the application still functions; however, if the backend fails to catch an API rate-limit error or accepts an expired authentication token, an entire enterprise security audit fails.
+We structured our testing methodology across four distinct layers to isolate and identify bugs effectively:
+Unit Testing:
+ We programmatically tested isolated Python functions to ensure the detection algorithms evaluate raw JSON data accurately, without relying on external network calls to AWS or Azure.
+Performance Testing:
+ We validated how the system behaves under heavy computational load, specifically verifying that the asynchronous FastAPI backend and Node.js microservice do not crash the host server when processing massive configuration files.
+Security Testing:
+ We actively attempted to break the application using expired JWT authentication tokens and malformed cloud credentials to guarantee the API returns proper HTTP error codes rather than exposing internal database routes.
+Usability Testing:
+ We manually tested the React interface to ensure a human auditor can successfully navigate the dashboard, filter through thousands of noisy alerts, and download the final PDF reports without experiencing browser latency.
+The following sections present detailed test cases designed to validate these core functionalities, ensuring that each module performs as intended under strictly defined conditions.
+5.1
+ 
+Unit Testing
+This section presents detailed test cases designed to validate the core functionalities of the Multi-Cloud Misconfiguration Detection System, ensuring that each backend module performs as intended under defined conditions without relying on external network calls.
+5.1.1. Test Case for Rule Registry Loading
+This test case verifies the initialization of the detection engine. It ensures that the Python backend successfully loads all hardcoded security rules into local memory during the server startup phase. The objective is to confirm the rule registry populates correctly before any user can initiate a cloud audit.
+Table 5.1: UT-01 – Test Case for Rule Registry Loading
+Field
+Details
+TC-ID
+UT-01
+Feature
+Rule Registry Management
+Purpose
+Verify the system automatically loads active security rules into memory
+Action to Perform
+Start the backend server → Execute 
+load_all_rules()
+ function
+Prerequisites
+Backend codebase compiled successfully
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+The global 
+_RULES
+ array is populated with valid rule objects
+Comment
+Confirms the engine is ready to evaluate incoming data
+5.1.2. Test Case for Public S3 Bucket Detection
+This test case verifies the core algorithmic logic of the detection engine. It ensures that the system accurately identifies insecure cloud configurations when evaluating standardized JSON data. The objective is to confirm the engine correctly flags publicly accessible storage without producing false negatives.
+Table 5.2: UT-02 – Test Case for Public S3 Bucket Detection
+Field
+Details
+TC-ID
+UT-02
+Feature
+Misconfiguration Evaluation Logic
+Purpose
+Verify the engine flags an S3 bucket missing a public access block
+Action to Perform
+Inject mocked JSON payload (
+"public_access_block": None
+) → Execute 
+evaluate_rules()
+Prerequisites
+Rule Registry successfully loaded
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+Engine appends a "Critical" severity finding to the results array
+Comment
+Confirms the primary security algorithm works in complete isolation
+5.1.3. Test Case for Azure Data Normalization
+This test case verifies the backend data translation layer. It ensures that raw JSON responses originating from the Microsoft Azure SDK are successfully stripped of provider-specific formatting. The objective is to confirm the normalization script outputs a standardized dictionary for the evaluation engine.
+Table 5.3: UT-03 – Test Case for Azure Data Normalization
+Field
+Details
+TC-ID
+UT-03
+Feature
+Data Normalization
+Purpose
+Verify the system standardizes Azure Blob Storage JSON structures
+Action to Perform
+Inject raw Azure API response → Execute 
+standardize_azure_json()
+Prerequisites
+Valid Azure mock data available in test suite
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+Returns a flattened Python dictionary matching the universal schema
+Comment
+Confirms multi-cloud data compatibility before engine evaluation
+5.1.4. Test Case for Secure Configuration Validation
+This test case verifies the engine's ability to prevent f
+a
+lse positive alerts. It ensures that the system correctly ignores fully compliant cloud resources and does not flag them as vulnerabilities. The objective is to confirm the algorithm strictly adheres to the security baseline rules without generating unnecessary noise for the auditor.
+Table 5.4: UT-04 – Test Case for Secure Configuration Validation
+Field
+Details
+TC-ID
+UT-04
+Feature
+Misconfiguration Evaluation Logic
+Purpose
+Verify the engine correctly ignores compliant S3 buckets
+Action to Perform
+Inject secure JSON payload (
+"BlockPublicAcls": True
+) → Execute 
+evaluate_rules()
+Prerequisites
+Rule Registry successfully loaded into memory
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+Engine returns an empty findings array 
+[]
+Comment
+Confirms the engine prevents false positive alerts
+5.1.5. Test Case for Engine Exception Handling
+This test case verifies the code-level resilience o
+f the detection pipeline. It ensures that if a single, badly written custom security rule throws a critical Python exception, the entire backend server does not crash. The objective is to confirm the primary 
+try/except
+ loop catches internal execution errors and continues processing the remaining valid rules safely.
+Table 5.5: UT-05 – Test Case for Engine Exception Handling
+Field
+Details
+TC-ID
+UT-05
+Feature
+Execution Resilience and Error Catching
+Purpose
+Verify the engine catches rule-level exceptions without crashing
+Action to Perform
+Inject malformed custom rule throwing 
+RuntimeError
+ → Execute 
+evaluate_rules()
+Prerequisites
+Rule Registry successfully loaded into memory
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+Exception caught internally; engine successfully evaluates the remaining rules
+Comment
+Confirms the pipeline cannot be broken by a single flawed rule
+5.2 Performance Testing
+This section presents detailed test cases designed to validate the non-functional performance metrics of the system, ensuring that the architecture can handle heavy computational loads without experiencing significant latency or crashes.
+5.2.1. Test Case for API Response Latency
+This test case verifies the speed and responsiveness of the FastAPI gateway under load. It ensures that standard endpoints reply within an acceptable threshold when processing multiple simultaneous requests. The objective is to confirm the backend does not bottleneck when multiple auditors use the system simultaneously.
+Table 5.4: PT-01 – Test Case for API Response Latency
+Field
+Details
+TC-ID
+PT-01
+Feature
+API Concurrency and Responsiveness
+Purpose
+Verify the FastAPI backend maintains low latency under load
+Action to Perform
+Inject 50 sequential HTTP GET requests to the 
+/health
+ endpoint
+Prerequisites
+Backend and MongoDB containers running locally
+Environment
+FastAPI Backend Container (Port 8000)
+Expected Result
+Average response time remains under 50 milliseconds
+Comment
+Actual test execution measured an average latency of 5 milliseconds
+5.2.2. Test Case for Asynchronous Task Offloading
+This test case verifies the backend's ability to handle massive cloud security audits without blocking the main event loop. It ensures that when a user triggers a heavy scan that requires polling AWS for minutes, the server instantly returns a success status to the browser. The objective is to confirm the React frontend does not experience network timeout errors during large enterprise scans.
+Table 5.5: PT-02 – Test Case for Asynchronous Task Offloading
+Field
+Details
+TC-ID
+PT-02
+Feature
+Background Task Processing
+Purpose
+Verify the server immediately acknowledges slow cloud scans
+Action to Perform
+Trigger an extensive multi-cloud scan via 
+POST /api/v1/scans/
+Prerequisites
+Valid AWS and Azure credentials active in the database
+Environment
+FastAPI Backend Container (Python 3.11)
+Expected Result
+API returns 
+202 Accepted
+ within 100 milliseconds; scan executes silently in background
+Comment
+Confirms the architecture securely prevents browser timeout crashes
+5.2.3. Test Case for Dashboard Rendering Performance
+This test case verifies the client-side optimization of the React frontend. It ensures that the browser does not freeze or consume excessive local RAM when attempting to render visual charts containing thousands of data points. The objective is to confirm the UI remains highly responsive even when viewing massive security reports.
+Table 5.6: PT-03 – Test Case for Dashboard Rendering Performance
+Field
+Details
+TC-ID
+PT-03
+Feature
+Client-Side UI Rendering
+Purpose
+Verify the React application can render massive datasets smoothly
+Action to Perform
+Navigate to the Dashboard route while database contains >10,000 findings
+Prerequisites
+High-volume test data pre-loaded into the MongoDB container
+Environment
+React Web Client (Google Chrome)
+Expected Result
+Dashboard DOM completely renders the visual charts in under 1.5 seconds
+Comment
+Confirms backend data aggregations successfully reduce browser CPU/RAM load
+5.3 Security Testing
+This section presents detailed test cases designed to validate the internal defense mechanisms of the system, ensuring that the application endpoints and sensitive cloud credentials remain protected against unauthorized network access.
+5.3.1. Test Case for API Authentication Enforcement
+This test case verifies the FastAPI route protection middleware. It ensures that the system aggressively rejects any incoming HTTP requests that do not contain a valid JSON Web Token (JWT). The objective is to confirm that external attackers cannot trigger unauthorized cloud scans or download sensitive infrastructure data.
+Table 5.7: ST-01 – Test Case for API Authentication Enforcement
+Field
+Details
+TC-ID
+ST-01
+Feature
+JWT Route Protection
+Purpose
+Verify the API completely blocks unauthenticated data requests
+Action to Perform
+Send an HTTP GET request to 
+/api/v1/scans/
+ without an Authorization header
+Prerequisites
+Backend API actively running
+Environment
+Postman Client → FastAPI Backend
+Expected Result
+API drops the connection and returns HTTP 
+401 Unauthorized
+Comment
+Confirms the endpoints are successfully hidden from public access
+5.3.2. Test Case for Expired Token Rejection
+This test case verifies the application's session lifecycle security. It ensures that if a malicious actor intercepts an old authentication token, they cannot replay it to gain persistent access to the system. The objective is to confirm the backend actively parses the cryptographic JWT signature and strictly enforces the encoded expiration timestamps.
+Table 5.8: ST-02 – Test Case for Expired Token Rejection
+Field
+Details
+TC-ID
+ST-02
+Feature
+Session Lifecycle Management
+Purpose
+Verify the backend mathematically rejects expired JWT signatures
+Action to Perform
+Inject a JWT that expired 5 minutes ago into a protected HTTP GET request
+Prerequisites
+A deliberately expired, but properly signed JWT
+Environment
+Postman Client → FastAPI Backend
+Expected Result
+API rejects the token and immediately returns 
+HTTP
+ 401 Unauthorized
+Comment
+Confirms the application limits the window of opportunity for stolen tokens
+5.3.3. Test Case for CORS Policy Enforcement
+This test case verifies the Cross-Origin Resource Sharing (CORS) restrictions. It ensures that malicious external websites cannot use a victim's browser to silently request data from our backend port. The objective is to confirm the API exclusively accepts traffic originating directly from the approved React frontend domain.
+Table 5.9: ST-03 – Test Case for CORS Policy Enforcement
+Field
+Details
+TC-ID
+ST-03
+Feature
+Cross-Site Request Forgery (CSRF) Prevention
+Purpose
+Verify the API blocks requests originating from unauthorized network domains
+Action to Perform
+Send an HTTP GET request with a spoofed 
+Origin: http://malicious-site.com
+ header
+Prerequisites
+CORS middleware properly configured in 
+main.py
+Environment
+FastAPI Backend Container
+Expected Result
+Backend/Browser blocks the response due to a strict CORS policy violation
+Comment
+Confirms internal API data cannot be hijacked by external third-party scripts
+5.4 Usability Testing
+This section presents detailed test cases designed to validate the human-computer interaction elements of the system. It ensures that security analysts can easily navigate the React frontend, interpret complex data visualizations, and execute audits without encountering confusing workflows or visual clutter.
+5.4.1. Test Case for Data Table Filtering
+This test case verifies the usability of the detailed findings interface. It ensures that an auditor can rapidly sort through thousands of noisy security alerts to find specific, high-priority vulnerabilities. The objective is to confirm the dynamic React state allows for instant data filtering without requiring the user to manually refresh the browser page.
+Table 5.10: USE-01 – Test Case for Data Table Filtering
+Field
+Details
+TC-ID
+USE-01
+Feature
+Dynamic Data Filtering
+Purpose
+Verify an analyst can instantly filter findings by "Critical" severity
+Action to Perform
+Open Findings Page → Click "Severity" Dropdown → Select "Critical"
+Prerequisites
+Dashboard populated with mixed-severity finding data
+Environment
+React Web Client (Google Chrome)
+Expected Result
+Data table instantly hides low-severity noise and only displays critical alerts
+Comment
+Confirms the interface successfully prevents alert fatigue for the auditor
+5.4.2. Test Case for Scan Initiation Workflow
+This test case verifies the user experience during long-running background tasks. It ensures that when an analyst triggers a massive multi-cloud audit, the system provides clear visual feedback that the backend is actively processing the request. The objective is to confirm the user is not left staring at a frozen screen wondering if the application crashed.
+Table 5.11: USE-02 – Test Case for Scan Initiation Workflow
+Field
+Details
+TC-ID
+USE-02
+Feature
+Asynchronous User Feedback
+Purpose
+Verify the UI clearly communicates that a background scan is running
+Action to Perform
+Navigate to Scans → Select a Cloud Account → Click "Start Scan"
+Prerequisites
+Valid Cloud API keys saved in the user's database profile
+Environment
+React Web Client (Google Chrome)
+Expected Result
+UI immediately disables the scan button and displays an active loading spinner
+Comment
+Confirms proper asynchronous state management in the React frontend
+5.4.3. Test Case for Dark Mode Theming
+This test case verifies the accessibility and visual comfort features of the interface. Cybersecurity analysts often work in low-light environments and require a dark mode to reduce eye strain. The objective is to confirm the CSS variable implementation switches the application's entire color palette cleanly without rendering data table text illegible.
+Table 5.12: USE-03 – Test Case for Dark Mode Theming
+Field
+Details
+TC-ID
+USE-03
+Feature
+UI Accessibility and Theming
+Purpose
+Verify the Dark Mode toggle successfully flips the CSS color scheme
+Action to Perform
+Click the Moon/Sun toggle icon located on the application Sidebar
+Prerequisites
+React frontend compiled and loaded successfully
+Environment
+React Web Client (Google Chrome)
+Expected Result
+Backgrounds transition to dark colors; text transitions to high-contrast white
+Comment
+Confirms the custom CSS variable architecture works correctly across all components
+CHAPTER 6: CONCLUSION
+Building the Multi-Cloud Misconfiguration Detection System required solving distinct engineering problems across network integration, asynchronous data processing, and frontend state management. We successfully designed and deployed a specialized pipeline that extracts raw infrastructure data from AWS and Azure, normalizes the completely different JSON payloads into a single schema, and evaluates those configurations against strict security baselines.
+Instead of relying on fragmented, provider-specific logging tools that severely slow down security audits, this project delivered a unified React interface backed by a high-performance Python FastAPI engine. The final system actively reduces the time it takes an analyst to identify severe vulnerabilities, such as openly accessible S3 buckets or exposed database ports, across multiple cloud environments simultaneously.
+The following sections evaluate how effectively the software met our initial project objectives, address the technical limitations we accepted during development, and outline the specific architectural upgrades required for future iterations.
+6.1 Achievement of Objectives
+We built this system to solve a specific industry problem: the overwhelming complexity of managing security across disjointed cloud environments. Looking back at our original project specifications, we successfully engineered and delivered the core functionalities required for a functional auditing tool.
+Unified Multi-Cloud Ingestion:
+ The primary objective was to scan both Amazon Web Services and Microsoft Azure without forcing the user to switch between completely different browser consoles. We achieved this by building the 
+Normalizer
+ script in Python, which actively intercepts and standardizes the conflicting JSON payloads returned by the official 
+boto3
+ and Azure SDKs.
+Automated Vulnerability Detection:
+ We needed to replace the incredibly slow process of manual security auditing. We successfully built a rules-based evaluation engine that parses the normalized cloud data entirely in local memory. The system accurately flags high-severity misconfigurations, such as missing IAM restrictions or publicly exposed S3 buckets, in a matter of milliseconds.
+Centralized Analytics and Reporting:
+ We set out to provide security teams with immediate visual feedback. We engineered a React-based frontend that instantly aggregates the backend findings into sortable data tables and charts. To handle formal documentation, we successfully integrated an isolated Node.js microservice that asynchronously generates formatted PDF reports, ensuring an analyst always has an offline record of the audit results.
+6.2 Benefits and Good Features
+Beyond simply meeting the core grading requirements, we engineered the system architecture to provide specific performance and scalability benefits. We intentionally built the platform to operate like a high-end enterprise tool rather than a basic academic prototype.
+Asynchronous Microservice Architecture:
+ The most significant architectural benefit is our strict decoupling of heavy I/O operations. By shifting slow tasks—such as rendering PDF buffers and establishing SMTP email connections—to an isolated Node.js container, the primary Python backend remains completely unblocked. This ensures the FastAPI server can aggressively accept new incoming scan requests without dropping active network connections.
+Highly Extensible Rule Registry:
+ We designed the Python detection engine to be highly modular. If a cloud provider releases a new storage service tomorrow, a DevOps engineer only needs to write a single Python validation function and attach our custom 
+@register_rule
+ decorator. The system will automatically ingest the new security baseline without requiring any structural modifications to the core evaluation loop.
+Optimized Client-Side Performance:
+ Multi-cloud security audits naturally generate massive datasets. Instead of forcing the user's web browser to download and parse 10,000 lines of raw JSON, the React frontend strictly fetches pre-calculated aggregation metrics directly from the MongoDB aggregations. This drastically reduces the local CPU and RAM load, allowing the data table's visual filtering interface to operate instantly.
+Deployment Portability:
+ Because we containerized the entire technology stack using Docker Compose, the application is completely agnostic to the host operating system. The system executes identically on a local developer's laptop as it does on a remote production server, eliminating software version conflicts entirely.
+6.3 
+System 
+Limitations
+Every engineered system contains strict boundaries. Identifying what the software cannot currently do demonstrates a practical understanding of its deployment context.
+Read-Only Scope (No Auto-Remediation):
+ The system strictly identifies and flags misconfigurations; it does not automatically execute external write commands to fix them. While programmatic auto-remediation sounds appealing in theory, deploying an automated script to forcefully close database ports or alter live IAM policies without human oversight frequently causes catastrophic production outages. We intentionally restricted the backend connector APIs to require read-only network permissions.
+External API Rate Limits:
+ The internal evaluation speed of our backend detection engine significantly outpaces the external network APIs of AWS and Azure. Because the cloud providers actively throttle incoming HTTP requests, our Python connector modules are forced to execute exponential backoff timers. Consequently, scanning a massive enterprise environment with thousands of resources will inevitably take several minutes, bottlenecked entirely by Amazon and Microsoft's network limits rather than our local code execution speed.
+Cloud Provider Restrictions:
+ At present, the data normalization pipeline and the hardcoded evaluation rules only support AWS and Azure infrastructure. Any organization heavily reliant on Google Cloud Platform (GCP) or private, on-premise server clusters cannot currently use this system to audit their entire hybrid environment.
+6.4 Future Work and Enhancements
+Software engineering requires iterative improvement. While the current build successfully unifies and audits AWS and Azure environments under a single dashboard, we can expand the system architecture in future updates to provide deeper analytics and broader infrastructure coverage.
+Google Cloud Platform (GCP) Integration:
+ The most immediate architectural upgrade involves building a 
+gcp_connector.py
+ module. Because we specifically designed the backend 
+Normalizer
+ class to handle isolated data streams, integrating Google Cloud only requires mapping GCP's specific JSON keys to our universal dictionary schema, completely avoiding the need to rewrite the core detection engine.
+Guided Remediation Scripts:
+ While we specifically avoided executing automatic remediation commands to prevent accidental database outages, the React frontend could dynamically generate the exact terminal commands required to fix a vulnerability. Instead of manually searching through AWS documentation, an auditor could copy a pre-formatted 
+aws s3api put-public-access-block
+ execution string directly from the dashboard and safely run it themselves.
+External Threat Intelligence Integration:
+ Currently, the system evaluates cloud configurations against static, hardcoded baselines. A major future enhancement would involve connecting the FastAPI backend to an external CVE (Common Vulnerabilities and Exposures) database API. If a new zero-day exploit targets a specific Azure service, the backend could cross-reference our MongoDB findings and instantly elevate the severity rating of any related misconfigurations on the dashboard.
+6.5 Closing Remarks
+Building this system was the hardest technical challenge of 
+our
+ academic career. When we started, the idea of bridging Amazon and Microsoft networks under a single dashboard sounded straightforward on paper. In reality, it meant months of fighting undocumented API rate limits, chasing asynchronous race conditions deep inside Python, and tearing down entire Docker environments simply because a single local port mapping failed.
+Security engineering is fundamentally unforgiving. If a standard web application fails, a user simply refreshes the page; if an auditing tool drops an alert, an enterprise network gets breached. That specific pressure forced us to stop writing code that merely 'worked' and start engineering software that we could actually trust.
+This project forced me to graduate from writing simple, isolated scripts to engineering a fully decoupled, multi-container architecture. The Multi-Cloud Misconfiguration Detection System is far from perfect, but it actively solves a real, painful problem in the cybersecurity industry. Putting down the keyboard on this final build, 
+we’re 
+immensely proud of the physical resilience we built into the backend, and equally proud of the engineering discipline it took to push it across the finish line.
+APPENDIX-A
+: USER MANUAL
+This section serves as a practical deployment and operational guide for the Multi-Cloud Misconfiguration Detection System. It outlines the precise technical steps required to install the software dependencies, initialize the containerized backend, and navigate the React frontend to successfully execute a security audit.
+7.1 System Installation and Startup
+Because the system is fully containerized, deploying the application does not require installing native Python or Node.js runtimes directly on the host machine. The entire microservice infrastructure is managed strictly via Docker Compose.
+Step 1: Prerequisites
+ Ensure that Docker Engine (or Docker Desktop) and Git are installed and actively running on the host operating system.
+Step 2: Initialize the Infrastructure
+ Open a command-line terminal and navigate to the project directory. Execute the following command inside the 
+/infrastructure
+ folder to build the images and start the internal bridge networks:
+d
+ocker-compose up -d
+Figure 
+13
+Figure 
+13
+Step 3: Access the Application
+ Once the terminal confirms that the 
+mds-backend
+ and 
+mds-frontend
+ containers are running, open a standard web browser (such as Google Chrome or Mozilla Firefox). Navigate to the following local address to hit the Nginx entry point:
+http://localhost
+ (or 
+http://localhost:3000
+ depending on your specific port mapping).
+Figure 
+14
+Figure 
+14
+7.2 Account Registration and Authentication
+Security auditing tools require strict access control. Before an analyst can view sensitive cloud infrastructure data, they must create a local account and authenticate with the system.
+Step 1: Navigate to the Registration Page
+ From the initial login screen loaded at 
+http://localhost
+, click the "Sign Up" link. The React interface will redirect you to the registration form. Enter a secure email address and a strong password to create your profile.
+Figure 
+15
+Figure 
+15
+Step 2: Authenticate and Generate Token
+ After successfully creating an account, the system will route you back to the main Login screen. Enter your new credentials and click the "Login" button. The FastAPI backend will aggressively verify your password hash against the MongoDB database and immediately issue a JSON Web Token (JWT) to your browser session.
+Figure 
+16
+Figure 
+16
+7.3 Configuring Cloud Credentials
+The core functionality of the detection system relies entirely on programmatic access to your actual cloud environments. Before the backend engine can initiate an audit, you must securely bind your cloud provider API keys to your local user profile.
+Step 1: Access the Cloud Accounts Interface
+ From the main dashboard, click the "Accounts" (or "Cloud Profiles") tab located on the left sidebar navigation menu. This dedicated screen lists all the infrastructure profiles currently registered to your user. To integrate a new environment, click the primary "Add Cloud Account" button.
+Figure 
+17
+Figure 
+17
+Step 2: Input Provider API Keys
+ A configuration modal will appear prompting you to select the target cloud provider.
+For Amazon Web Services (AWS):
+ 
+Select AWS from the dropdown and paste your
+ 
+AWS
+ 
+Access Key ID
+ 
+and
+ 
+AWS Secret Access Key
+. 
+Ensure these keys belong to an IAM user with strictly read-only permissions.
+For Microsoft Azure:
+ Select Azure and carefully paste your
+ 
+Tenant 
+ID, Client ID
+, 
+and
+ 
+Client Secret
+.
+Figure 
+18 AWS Credentials Adding
+Figure 
+18 AWS Credentials Adding
+Figure 
+19
+ 
+Azure Credentials Adding
+Figure 
+19
+ 
+Azure Credentials Adding
+Step 3: Secure Database Storage
+ 
+Click "Save Credentials". The React frontend securely transmits this payload to the FastAPI backend. The Python gateway immediately encrypts the sensitive key strings using AES encryption before executing the final MongoDB insertion. Once the transaction completes, the newly bound account will appear in your data table, permanently ready for auditing.
+Figure 
+20
+Figure 
+20
+7.4 Initiating a Cloud Audit
+Once the infrastructure credentials are safely bound to your user profile, you can instruct the backend detection engine to begin actively polling the external cloud APIs for misconfigurations.
+Step 1: Navigate to the Audit Interface
+ Click the "Scans" (or "Audits") tab on the left navigation sidebar. This specific screen displays a historical, timestamped record of all previous security sweeps executed by your account. To start a fresh evaluation, click the primary "New Scan" button.
+Figure 
+20
+Figure 
+20
+Step 2: Trigger the Engine
+ A small modal window will prompt you to select the target environment. Select one of your pre-configured AWS or Azure profiles from the dropdown menu and click "Start Audit".
+Figure 
+22 Starting New Scan
+Figure 
+22 Starting New Scan
+Step 3: Monitor Background Execution
+ Because enterprise cloud environments often contain thousands of individual files, the backend API deliberately executes the heavy polling logic asynchronously in a background thread. The React interface will immediately disable the scan button and display an active loading spinner. You do not need to manually refresh the browser page; the React state will automatically populate the data table with a new report identifier the exact moment the Python engine finishes evaluating the configuration data.
+Figure 
+23 Scanning Started
+Figure 
+23 Scanning Started
+7.5 Analyzing Findings and Exporting Reports
+The final operational step involves interpreting the security data generated by the backend detection engine. The application provides two distinct methods for analysis: an interactive UI dashboard for rapid triage, and a static PDF export for formal enterprise record-keeping.
+Step 1: Dashboard Triage and Filtering
+ Navigate to the "Findings" tab on the main sidebar. This interface presents the raw security alerts inside a sortable React data table. If a multi-cloud audit returns thousands of alerts, use the dynamic dropdown filters located at the top of the table. For example, selecting the "Critical" severity tag forces the frontend to instantly hide low-priority noise, allowing an analyst to focus immediately on the most dangerous misconfigurations, such as publicly exposed storage buckets.
+Figure 
+24 Finding from the performed scan
+Figure 
+24 Finding from the performed scan
+Step 2: Viewing Raw JSON Snapshots
+ To investigate exactly why the Python engine flagged a specific cloud resource, click on an individual row within the findings table. A detailed modal window will appear displaying the raw infrastructure JSON snapshot captured at the exact moment of the scan. This specific feature allows a DevOps engineer to trace the exact line of configuration code that triggered the security alert.
+Figure 
+2
+5
+Figure 
+2
+5
+Step 3: Exporting the PDF Report
+ To generate a formal paper trail for a compliance audit, navigate to the "Reports" tab. Locate your target scan identifier and click the "Download PDF" button. The FastAPI backend will instantly trigger an internal webhook to the Node.js microservice, which aggressively renders the formatted PDF buffer and delivers the physical file directly to your local computer's downloads folder.
+Figure 
+2
+6
+Figure 
+2
+6
+Figure 
+2
+7
+ 
+Generated PDF Report
+Figure 
+2
+7
+ 
+Generated PDF Report

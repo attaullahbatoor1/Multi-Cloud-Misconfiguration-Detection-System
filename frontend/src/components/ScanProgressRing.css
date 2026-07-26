@@ -1,0 +1,172 @@
+.scan-progress-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scan-progress-ring__glow,
+.scan-progress-ring__arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.scan-progress-ring__glow {
+  background: conic-gradient(
+    from 0deg,
+    #22c55e 0deg,
+    #84cc16 50deg,
+    #eab308 110deg,
+    #f97316 170deg,
+    #ef4444 230deg,
+    rgba(239, 68, 68, 0.15) 300deg,
+    transparent 360deg
+  );
+  filter: blur(1px);
+  opacity: 0.55;
+  animation: scan-ring-spin 1.4s linear infinite;
+}
+
+.scan-progress-ring__arc {
+  background: conic-gradient(
+    from -20deg,
+    #4ade80 0deg,
+    #a3e635 55deg,
+    #facc15 115deg,
+    #fb923c 175deg,
+    #f87171 235deg,
+    rgba(248, 113, 113, 0.12) 310deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  animation: scan-ring-spin 1.1s linear infinite;
+}
+
+.scan-progress-ring__label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.62em;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 0.35em;
+  user-select: none;
+}
+
+@keyframes scan-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scan-progress-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.08) 0%,
+    rgba(234, 179, 8, 0.06) 50%,
+    rgba(239, 68, 68, 0.05) 100%
+  );
+  border: 1px solid var(--border-card);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  animation: scan-banner-in 0.35s ease-out;
+}
+
+[data-theme='dark'] .scan-progress-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.12) 0%,
+    rgba(234, 179, 8, 0.08) 50%,
+    rgba(239, 68, 68, 0.08) 100%
+  );
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.scan-progress-banner__text h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scan-progress-banner__text p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.scan-progress-banner__meta {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-family: ui-monospace, monospace;
+  color: var(--text-muted);
+}
+
+.scan-progress-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sev-medium);
+}
+
+.scan-progress-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.scan-run-btn__loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scan-row--active {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 197, 94, 0.06) 0%,
+    transparent 60%
+  ) !important;
+}
+
+[data-theme='dark'] .scan-row--active {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 197, 94, 0.1) 0%,
+    transparent 60%
+  ) !important;
+}
+
+@keyframes scan-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

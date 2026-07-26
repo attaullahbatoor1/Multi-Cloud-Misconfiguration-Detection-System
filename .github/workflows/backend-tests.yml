@@ -1,0 +1,55 @@
+name: CI — Backend Tests
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ['backend/**']
+  pull_request:
+    branches: [main]
+    paths: ['backend/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    env:
+      MONGODB_URI: mongodb://localhost:27017
+      MONGODB_DB_NAME: multi_cloud_mds_test
+      APP_SECRET_KEY: ci-test-secret-key-min16!
+      CREDENTIALS_ENCRYPTION_KEY: ci-test-encryption-key-32chars!!
+      JWT_SECRET_KEY: ci-test-jwt-secret-key-min16!
+      ADMIN_PASSWORD: ci-test-admin-password
+      APP_ENV: testing
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+
+      - name: Run tests with coverage
+        run: |
+          cd backend
+          python -m pytest --cov=app --cov-report=term-missing --cov-report=html -v
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/htmlcov/

@@ -1,0 +1,111 @@
+.scans-page .scans-config-card {
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border-base));
+  background:
+    radial-gradient(120% 80% at 100% -10%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-light) 45%, var(--bg-surface)) 0%, var(--bg-surface) 35%);
+}
+
+.scans-page .scans-config-card .card-header {
+  border-bottom: 1px solid var(--border-row);
+  padding-bottom: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.scans-page .scans-config-card .card-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.scans-page .scans-select {
+  border-width: 1px;
+  border-color: var(--border-base);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-surface) 92%, var(--accent-light));
+}
+
+.scans-page .scans-region-note {
+  margin-top: -0.2rem;
+  margin-bottom: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border-base));
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.scans-page .checkbox-group {
+  gap: 0.9rem;
+}
+
+.scans-page .checkbox-item {
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Larger circular selectors for this page only */
+.scans-page .checkbox-item input[type="checkbox"] {
+  appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  aspect-ratio: 1 / 1;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  max-width: 1.35rem;
+  max-height: 1.35rem;
+  border: 2px solid color-mix(in srgb, var(--text-muted) 58%, var(--border-base));
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--bg-surface) 0%, color-mix(in srgb, var(--bg-surface) 92%, var(--accent-light)) 100%);
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  line-height: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.scans-page .checkbox-item input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background:
+    radial-gradient(circle at center, var(--bg-surface) 0 25%, transparent 27%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white) 0%, var(--accent) 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.3),
+    0 3px 8px rgba(37, 99, 235, 0.18);
+}
+
+.scans-page .checkbox-item input[type="checkbox"]:hover {
+  transform: scale(1.08);
+  border-color: var(--accent);
+}
+
+.scans-page .checkbox-item input[type="checkbox"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 75%, white);
+  outline-offset: 2px;
+}
+
+.scans-page .scan-run-btn {
+  margin-top: 0.3rem;
+  min-width: 13rem;
+}
+
+@media (max-width: 768px) {
+  .scans-page .scans-config-card {
+    padding: 0.9rem;
+  }
+
+  .scans-page .checkbox-group {
+    gap: 0.7rem;
+  }
+
+  .scans-page .checkbox-item {
+    min-width: calc(50% - 0.7rem);
+  }
+}

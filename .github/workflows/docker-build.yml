@@ -1,0 +1,23 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t multi-cloud-mds-backend:latest ./backend
+
+      - name: Build frontend image
+        run: docker build -t multi-cloud-mds-frontend:latest ./frontend
+
+      - name: Verify images
+        run: |
+          docker images | grep multi-cloud-mds

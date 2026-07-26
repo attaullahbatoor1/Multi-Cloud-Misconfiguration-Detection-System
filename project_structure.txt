@@ -1,0 +1,167 @@
+.
+├── backend
+│   ├── app
+│   │   ├── auth
+│   │   │   ├── dependencies.py
+│   │   │   ├── __init__.py
+│   │   │   ├── jwt_handler.py
+│   │   │   ├── password.py
+│   │   │   ├── rate_limit.py
+│   │   │   └── user_scope.py
+│   │   ├── config.py
+│   │   ├── connectors
+│   │   │   ├── aws_connector.py
+│   │   │   ├── azure_connector.py
+│   │   │   └── __init__.py
+│   │   ├── database.py
+│   │   ├── detection
+│   │   │   ├── engine.py
+│   │   │   ├── __init__.py
+│   │   │   └── rules
+│   │   │       ├── aws_iam_rules.py
+│   │   │       ├── aws_network_rules.py
+│   │   │       ├── aws_storage_rules.py
+│   │   │       ├── azure_compute_rules.py
+│   │   │       ├── azure_database_rules.py
+│   │   │       ├── azure_iam_rules.py
+│   │   │       ├── azure_network_rules.py
+│   │   │       ├── azure_storage_rules.py
+│   │   │       └── __init__.py
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── models
+│   │   │   └── user.py
+│   │   ├── normalization
+│   │   │   ├── __init__.py
+│   │   │   └── normalizer.py
+│   │   ├── routers
+│   │   │   ├── accounts.py
+│   │   │   ├── audit.py
+│   │   │   ├── auth.py
+│   │   │   ├── dashboard.py
+│   │   │   ├── findings.py
+│   │   │   ├── __init__.py
+│   │   │   ├── profile.py
+│   │   │   ├── reports.py
+│   │   │   └── scans.py
+│   │   ├── schemas
+│   │   │   ├── account.py
+│   │   │   ├── audit.py
+│   │   │   ├── finding.py
+│   │   │   ├── __init__.py
+│   │   │   └── scan.py
+│   │   ├── services
+│   │   │   ├── account_service.py
+│   │   │   ├── audit_service.py
+│   │   │   ├── dashboard_service.py
+│   │   │   ├── email_service.py
+│   │   │   ├── finding_service.py
+│   │   │   ├── __init__.py
+│   │   │   ├── remediation_service.py
+│   │   │   ├── report_service.py
+│   │   │   └── scan_service.py
+│   │   └── utils
+│   │       ├── datetime_utils.py
+│   │       └── encryption.py
+│   ├── create_test_user.py
+│   ├── Dockerfile
+│   ├── email-service
+│   │   ├── package.json
+│   │   └── server.js
+│   ├── migrate_data_to_user.py
+│   ├── pytest.ini
+│   ├── requirements.txt
+│   └── tests
+│       ├── conftest.py
+│       ├── __init__.py
+│       ├── test_account_service.py
+│       ├── test_api_routers.py
+│       ├── test_audit_service.py
+│       ├── test_aws_connector.py
+│       ├── test_azure_connector.py
+│       ├── test_detection_engine.py
+│       ├── test_detection_rules.py
+│       ├── test_encryption.py
+│       ├── test_normalization.py
+│       └── test_remediation_service.py
+├── docs
+│   ├── architecture-diagram.png
+│   └── FYP-Documentation-v1.1.docx
+├── frontend
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── public
+│   │   ├── favicon.ico
+│   │   ├── index.html
+│   │   ├── logo192.png
+│   │   ├── logo512.png
+│   │   ├── manifest.json
+│   │   └── robots.txt
+│   ├── README.md
+│   └── src
+│       ├── api
+│       │   ├── apiClient.js
+│       │   └── authApi.js
+│       ├── App.css
+│       ├── App.js
+│       ├── App.test.js
+│       ├── components
+│       │   ├── auth
+│       │   │   ├── PasswordStrength.css
+│       │   │   └── PasswordStrength.jsx
+│       │   ├── FindingsReportPDF.jsx
+│       │   ├── Navbar.jsx
+│       │   ├── PrivateRoute.jsx
+│       │   ├── ReportModal.jsx
+│       │   ├── ScanProgressRing.css
+│       │   ├── ScanProgressRing.jsx
+│       │   ├── SeverityBadge.jsx
+│       │   ├── SidebarProfile.css
+│       │   └── SidebarProfile.jsx
+│       ├── context
+│       │   ├── AuthContext.jsx
+│       │   └── ThemeContext.jsx
+│       ├── hooks
+│       │   ├── usePageTitle.js
+│       │   └── usePolling.js
+│       ├── index.css
+│       ├── index.js
+│       ├── logo.svg
+│       ├── __mocks__
+│       │   └── @react-pdf
+│       │       └── renderer.js
+│       ├── pages
+│       │   ├── Accounts.jsx
+│       │   ├── AuditLogs.jsx
+│       │   ├── auth
+│       │   │   ├── AuthPages.css
+│       │   │   ├── ForgotPasswordPage.jsx
+│       │   │   ├── LoginPage.jsx
+│       │   │   ├── ResetPasswordPage.jsx
+│       │   │   ├── SignupPage.jsx
+│       │   │   └── VerifyOtpPage.jsx
+│       │   ├── Dashboard.jsx
+│       │   ├── FindingDetail.jsx
+│       │   ├── Findings.jsx
+│       │   ├── ProfilePage.css
+│       │   ├── ProfilePage.jsx
+│       │   ├── Scans.css
+│       │   └── Scans.jsx
+│       ├── reportWebVitals.js
+│       ├── setupTests.js
+│       ├── __tests__
+│       │   ├── Navbar.test.jsx
+│       │   ├── SeverityBadge.test.jsx
+│       │   ├── ThemeContext.test.jsx
+│       │   └── usePageTitle.test.js
+│       └── utils
+│           ├── constants.js
+│           └── status.js
+├── infrastructure
+│   └── docker-compose.yml
+├── project_structure.txt
+└── README.md
+
+31 directories, 134 files
